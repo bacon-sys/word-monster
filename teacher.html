@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>單字怪獸捕捉隊・老師後台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#F4F1E8;--card:#fff;--ink:#2B2A28;--sub:#6B6760;--line:#DDD6C6;--green:#2E5A3D;--green2:#3B6D11;--gbg:#EAF3DE;--amber:#854F0B;--abg:#FAEEDA;--red:#791F1F;--rbg:#FCEBEB;--gray:#5F5E5A;--grbg:#F1EFE8;--fs:18px}
 *{box-sizing:border-box}
@@ -39,6 +39,7 @@ select:focus,input:focus,textarea:focus{outline:3px solid #97C459;outline-offset
 .stat{background:#fff;border-radius:14px;padding:12px 16px;border:1px solid var(--line)}
 .stat .k{color:var(--sub);font-size:.9rem}
 .stat .v{font-size:1.7rem;font-weight:700;color:var(--green);line-height:1.3}
+.stat .v .tight{font-size:1.3rem;white-space:nowrap}
 .stat .v small{font-size:1rem;color:var(--sub);font-weight:500}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .card{background:#fff;border-radius:16px;border:1px solid var(--line);padding:14px 16px 12px;display:flex;flex-direction:column;gap:6px;position:relative}
@@ -66,6 +67,65 @@ select:focus,input:focus,textarea:focus{outline:3px solid #97C459;outline-offset
 .note{color:var(--sub);font-size:.9rem}
 #msg{min-height:1.6em;margin:-4px 0 10px;font-size:.95rem}
 .ok{color:#27500A}.no{color:#A32D2D}
+/* 分頁 */
+.ptabs{display:flex;gap:8px;margin:2px 0 14px;border-bottom:2px solid var(--line)}
+.ptab{border:0;background:transparent;padding:10px 18px;font-weight:700;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px;min-height:48px;color:var(--sub)}
+.ptab.on{color:var(--green);border-bottom-color:var(--green)}
+.card.click{cursor:pointer}.card.click:hover{border-color:#97C459;box-shadow:0 0 0 2px #EAF3DE}
+.more{color:var(--green);font-weight:700}
+.pbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.pbox h3{margin:0 0 10px;font-size:1.2rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.pbox h3 small{font-size:.85rem;color:var(--sub);font-weight:400}
+/* 個人報告 */
+.rtop{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px}
+.rtop h2{margin:0;font-size:1.6rem;line-height:1.3}
+.rtop .sub{color:var(--sub);font-size:.95rem}
+.rtop .nav{margin-left:auto;display:flex;gap:8px}
+.tbar{display:grid;grid-template-columns:7.5em 1fr 4.2em;align-items:center;gap:10px;margin:6px 0}
+.tbar .nm{font-weight:500}
+.tbar .mt{position:relative;height:18px;border-radius:9px;background:#ECE8DD}
+.tbar .mt i{position:absolute;left:0;top:0;bottom:0;border-radius:9px}
+.tbar .mt em{position:absolute;top:-4px;bottom:-4px;width:3px;background:#2B2A28;border-radius:2px}
+.tbar b{text-align:right}
+.tbar .n{grid-column:2/4;font-size:.8rem;color:var(--sub);margin-top:-6px}
+.legend{font-size:.85rem;color:var(--sub)}
+.legend em{display:inline-block;width:3px;height:14px;background:#2B2A28;vertical-align:-2px;margin:0 4px}
+.chart{display:flex;align-items:flex-end;gap:4px;height:120px;padding:6px 4px 0;border-bottom:2px solid var(--line);overflow-x:auto}
+.chart .b{flex:1 0 14px;max-width:34px;border-radius:5px 5px 0 0;position:relative;min-height:3px}
+.chart .b.cl::after{content:"★";position:absolute;top:-1.3em;left:50%;transform:translateX(-50%);font-size:.7rem;color:#BA7517}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.tbl th{color:var(--sub);font-weight:500;font-size:.88rem;white-space:nowrap}
+.tbl td.r,.tbl th.r{text-align:right}
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.adv{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.adv ul,.adv ol{margin:4px 0;padding-left:1.3em}.adv li{margin:3px 0}
+.adv .g h4,.adv .w h4,.todo h4{margin:0 0 4px;font-size:1rem}
+.adv .g h4{color:#27500A}.adv .w h4{color:var(--amber)}
+.todo{background:var(--gbg);border-radius:12px;padding:12px 16px;margin-top:12px}
+.todo h4{color:#27500A}
+.wchips{display:flex;flex-wrap:wrap;gap:6px}
+.wchip{background:var(--grbg);border-radius:8px;padding:2px 10px;font-size:.92rem}
+.wchip b{font-weight:700;margin-right:4px}
+.ok1{color:#3B6D11;font-weight:700}.no1{color:#A32D2D;font-weight:700}
+/* 熱力表 */
+.heat{border-collapse:separate;border-spacing:3px;font-size:.95rem;min-width:640px;width:100%}
+.heat th{font-weight:500;color:var(--sub);font-size:.85rem;padding:4px 6px;text-align:center;white-space:nowrap}
+.heat th.l,.heat td.l{text-align:left}
+.heat td{padding:6px 8px;text-align:center;border-radius:8px;font-weight:700}
+.heat td.l{font-weight:500;white-space:nowrap;cursor:pointer;color:var(--green)}
+.heat td.l:hover{text-decoration:underline}
+.heat tr.avg td{background:#fff;border:2px solid var(--line);color:var(--ink)}
+.h-hi{background:#C0DD97;color:#27500A}.h-mid{background:#FAEEDA;color:#633806}.h-lo{background:#F5C4B3;color:#712B13}.h-na{background:#F1EFE8;color:#888780;font-weight:400!important}
+.grp{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.grp>div{border-radius:14px;padding:12px 16px;border:2px solid var(--line)}
+.grp h4{margin:0 0 4px;font-size:1.05rem}
+.grp .gt{font-size:.88rem;color:var(--sub);margin-bottom:8px}
+.grp ul{margin:0;padding-left:1.2em}.grp li{margin:5px 0}
+.grp li small{display:block;color:var(--sub);font-size:.85rem}
+.g-teach{background:#FCF4EC;border-color:#F0C9A8!important}.g-self{background:#F3F8EC;border-color:#C0DD97!important}.g-remind{background:#F6F5F1}
+.sharebox{background:var(--gbg);border-radius:12px;padding:12px 14px;margin-top:12px}
+.sharebox textarea{min-height:70px;font-family:monospace;font-size:.85rem;word-break:break-all}
 /* 對話框 */
 .mask{position:fixed;inset:0;background:rgba(30,28,24,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
 .dlg{background:#fff;border-radius:18px;width:min(640px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;overflow:hidden}
@@ -99,6 +159,15 @@ textarea{width:100%;min-height:200px;line-height:1.6}
 }
 @media (max-width:640px){
   :root{--fs:17px}
+  .adv{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr;gap:8px}
+  .stat{padding:10px 12px}
+  .stat .v{font-size:1.4rem}
+  .stat .v .tight{font-size:1.1rem}
+  .rtop .nav{margin-left:0}
+  .tbar{grid-template-columns:6.2em 1fr 3.6em}
+  .ptab{padding:10px 10px;flex:1}
+  .pbox{padding:14px 12px}
   header{padding:12px 16px}header .priv{margin-left:0}
   main{padding:14px 14px 50px}
   .row2{grid-template-columns:1fr}
@@ -121,16 +190,19 @@ textarea{width:100%;min-height:200px;line-height:1.6}
     <button class="btn sec" id="bRoster">📁 名單匯出／匯入</button>
   </div>
   <div id="msg" role="status"></div>
-  <div class="bar">
+  <div class="ptabs" role="tablist" id="ptabs"><button class="ptab on" data-p="cards" role="tab">👥 學生卡片</button><button class="ptab" data-p="ana" role="tab">📊 全班分析</button></div>
+  <div class="bar" id="filterBar">
     <div class="chips" id="clsChips"></div>
     <div class="spacer"></div>
     <label class="sort">排序 <select id="sortSel">
       <option value="seat">座號</option><option value="recent">最近玩</option><option value="idle">最久沒玩</option><option value="week">近 7 天場數</option><option value="acc">答對率（低到高）</option><option value="learned">學會字數</option>
     </select></label>
   </div>
-  <div class="stats" id="stats"></div>
+  <div id="pgCards"><div class="stats" id="stats"></div>
   <div class="grid" id="grid"></div>
-  <p class="note" id="footNote"></p>
+  <p class="note" id="footNote"></p></div>
+  <div id="pgAna" class="hidden"></div>
+  <div id="pgStu" class="hidden"></div>
 </main>
 
 <div class="mask hidden" id="dlg"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
@@ -175,13 +247,20 @@ async function rpc(fn, body){
 const errTxt = e => ({ net: '連不到雲端，請確認電腦有網路。', timeout: '網路太慢，連線逾時。', auth: '雲端暫時不能用。', busy: '一分鐘內建立太多代碼，請等一分鐘再試。' })[e && e.message] || '雲端錯誤（' + esc(e && e.message) + '）';
 const normCode = raw => { const m = /^\s*([A-Za-z]{2,5})[\s\-_]*([0-9]{4})\s*$/.exec(String(raw || '')); return m ? m[1].toUpperCase() + '-' + m[2] : null; };
 
+/* ---------- 單字表（遊戲的字庫，編號和遊戲一樣）：[英文, 中文] ---------- */
+const WORDS = [["a","一(個;隻…)"],["A.M.","午前"],["ability","能力;能耐"],["able","能夠的;能幹的"],["about","關於;大約,幾乎"],["above","在…上面;上述的"],["abroad","在國外;到國外"],["absent","缺席的,不在場的"],["accept","接受;答應,同意"],["accident","事故;災禍"],["achieve","完成,實現,達到"],["across","橫越,穿過"],["act","行為;行動/扮演"],["action","行動;行為;活動"],["active","活躍的;積極的"],["activity","活動;活動力"],["actor","男演員"],["actress","女演員"],["actually","實際上,其實"],["add","添加;增加"],["addition","加,附加"],["address","住址,地址;演說"],["admire","欽佩;欣賞"],["admit","承認"],["adopt","採取;採納;收養"],["adult","成年人"],["advance","前進,發展/推進,促進"],["advantage","優點,利益,好處"],["advertisement","廣告,宣傳"],["advice","勸告,忠告"],["advise","勸告,忠告"],["affair","事情,事務"],["affect","影響;對…發生作用"],["afraid","害怕的,怕的"],["after","在…以後"],["afternoon","下午,午後"],["again","再,再一次"],["against","反對;違反"],["age","年齡/變老"],["ago","在…以前"],["agree","意見一致,同意,贊同"],["ahead","在前;向前,預先"],["aid","幫助,救助"],["AIDS","愛滋病"],["aim","瞄準,對準/目標,目的"],["air","空氣;天空,空中"],["aircraft","航空器;飛機"],["airline","航線,航空公司"],["airplane","飛機"],["airport","機場;航空站"],["alarm","警報;警報器"],["album","相簿;唱片集"],["alike","同樣地/相同的,相像的"],["alive","活著的;現存的"],["all","完全/一切的,所有的/全部"],["allow","允許,准許"],["almost","幾乎,差不多"],["alone","單獨地/單獨的,獨自的"],["along","沿著;順著/向前"],["aloud","大聲地"],["alphabet","字母表,全套字母"],["already","已經;先前"],["also","也,亦;還"],["although","雖然;儘管"],["altogether","完全,全然"],["always","總是,經常,永遠"],["am","(第一人稱單數現在式)是"],["ambulance","救護車"],["America","美國,美洲"],["American","美國的;美洲的/美國人"],["among","在…之中;在…中間"],["amount","總數;總額"],["ancient","古代的"],["and","和,及,然後"],["angel","天使"],["anger","怒,生氣"],["angry","發怒的,生氣的"],["animal","動物"],["ankle","踝,足踝"],["another","又一個,再一個"],["answer","回答;答覆/接(電話)"],["ant","螞蟻"],["any","任何一個;少許;任一的"],["anybody","任何人"],["anyone","任何人"],["anything","任何東西,任何事情"],["anyway","無論如何,不管怎樣"],["anywhere","在任何地方"],["apartment","公寓房間,公寓大樓"],["apologize","道歉;認錯"],["appear","出現;顯露,似乎"],["appearance","出現;外觀;外表"],["apple","蘋果"],["apply","塗,敷;應用;實施;申請"],["appreciate","欣賞,賞識,感謝,感激"],["April","四月"],["are","(第二人稱及複數現在式)是"],["area","面積,領域;地區"],["argue","爭論,辯論;爭吵"],["arm","臂"],["armchair","扶手椅"],["army","軍隊"],["around","圍繞,環繞/到處,四處"],["arrange","整理;佈置,安排;籌備"],["arrest","逮捕;拘留"],["arrive","到達;到來"],["art","藝術;美術"],["article","物品;文章;論文"],["artist","藝術家;美術家"],["as","當…時;依照/作為/跟…一樣地"],["Asia","亞洲"],["Asian","亞洲的/亞洲人"],["ask","問;詢問,請求;要求"],["asleep","睡著的"],["assistant","助手,助理/助理的"],["assume","以為;假定為"],["at","在…地點,在…時刻"],["attack","進攻,襲擊"],["attend","出席,參加"],["attention","注意;注意力"],["audience","聽眾,觀眾;讀者群"],["August","八月"],["aunt","伯母;嬸母;姑母;姨母;舅母"],["Australia","澳大利亞"],["Australian","澳大利亞的/澳大利亞人"],["autumn","秋季,秋天"],["available","可用的;可買到的,有效的"],["avoid","避開,避免"],["aware","知道的,察覺的"],["away","離開;隔開…遠"],["baby","嬰兒"],["back","在原處;向後/背部,後面/後退/後面的"],["backward","向後的,反向的"],["bad","壞的,不好的;嚴重的"],["badminton","羽毛球"],["bag","袋;提袋,錢包"],["bake","烘,烤"],["bakery","麵包店;糕點店"],["balcony","陽臺,露臺"],["ball","球;球狀體"],["balloon","氣球"],["banana","香蕉"],["band","帶,細繩;樂團"],["bank","銀行;堤;岸"],["banker","銀行家,銀行業者"],["bar","棒,條;酒吧"],["barbecue","烤肉;吃烤肉的野宴"],["barber","理髮師"],["bark","(狗)吠叫/吠聲"],["base","基,底,基地,總部"],["baseball","棒球運動"],["basement","地下室;地下層"],["basic","基礎的,基本的"],["basis","基礎,根據;準則"],["basket","籃,簍,筐"],["basketball","籃球運動"],["bat","(棒球)球棒;(桌球)球拍"],["bath","浴缸;沐浴,洗澡"],["bathroom","浴室,廁所"],["be","是"],["beach","海灘;海濱"],["bean","豆子"],["bear","熊"],["bear","支持,承受;忍受;生(小孩)"],["beard","(下巴上的)鬍鬚"],["beat","打,擊,敲;衝擊"],["beautiful","美麗的,漂亮的"],["because","因為"],["become","變成,成為"],["bed","床;睡眠處"],["bedroom","臥室,寢室"],["bee","蜜蜂"],["beef","牛肉"],["beer","啤酒"],["before","在…以前/較早,以前"],["begin","開始,著手"],["beginner","初學者,新手"],["beginning","開始,起始"],["behave","表現,行為舉止"],["behind","在…的背後/在背後"],["belief","相信;信任,信賴"],["believe","相信;信任"],["bell","鐘;鈴;門鈴"],["belong","屬(於)"],["below","在下面;在…下面"],["belt","腰帶;帶;帶狀物"],["bench","長凳"],["beside","在…近旁;在旁邊"],["besides","除…之外/此外,而且"],["best","最好地/最好的"],["better","更好地;更好的"],["between","在…之間"],["beyond","在…的那一邊/在更遠處"],["bicycle","腳踏車,自行車"],["big","大的,巨大的"],["bill","帳單"],["biology","生物學"],["bird","鳥;禽"],["birthday","生日"],["bit","小片,小塊,小段"],["bite","咬;啃/咬,叮;一口之量"],["bitter","有苦味的,苦的"],["black","黑色的/黑色"],["blackboard","黑板"],["blame","責備,指責"],["blank","空白的/空白,空白處"],["blanket","毛毯,毯子"],["blind","瞎的,盲的"],["block","街區;積木/阻塞,堵住"],["blood","血,血液"],["blouse","(婦女)短上衣,短衫"],["blow","吹,刮/吹動,吹氣"],["blue","藍色的/藍色"],["board","上(船,車,飛機)/木板;佈告牌"],["boat","小船"],["body","身體;肉體"],["boil","沸騰,滾;煮熟"],["bomb","炸彈"],["bone","骨,骨頭"],["book","書,書本/預訂;預約"],["bookcase","書架;書櫥"],["bored","感到無聊的"],["boring","令人生厭的;乏味的"],["born","出生的,誕生的"],["borrow","借,借入"],["boss","老板;上司;主人"],["both","兩…(都),兩個…(都)"],["bother","煩擾,打攪/煩惱,麻煩"],["bottle","瓶子"],["bottom","底;底部;下端/最低的"],["bow","弓;蝴蝶結/弄彎"],["bowl","碗"],["bowling","保齡球"],["box","箱;盒;匣"],["boy","男孩"],["brain","腦,腦袋"],["branch","樹枝"],["brave","勇敢的"],["bread","麵包"],["break","打破;折斷/破損;暫停,休息"],["breakfast","早餐"],["brick","磚;磚塊"],["bridge","橋,橋樑"],["brief","短暫的"],["bright","明亮的"],["bring","帶來,拿來"],["Britain","大不列顛;英國"],["British","英國的;英國人的/(總稱)英國人"],["broad","寬的,闊的"],["broadcast","廣播;廣播節目/廣播,播送"],["brother","兄弟;兄,弟"],["brown","褐色的/褐色"],["brunch","早午餐"],["brush","刷,刷子/刷;(用畫筆)畫"],["bucket","水桶,提桶,吊桶"],["buffet","自助餐/撞擊"],["bug","蟲子"],["build","建築;造"],["building","建築物"],["bun","小圓麵包"],["bundle","捆,卷,束;包裹"],["burn","燃燒;著火/燒傷,燙傷"],["burst","爆炸;破裂;突然發生"],["bus","公車"],["business","生意,交易;商業"],["businessman","商人"],["busy","忙碌的"],["but","但是,可是,然而/除…以外"],["butter","奶油"],["butterfly","蝴蝶"],["button","鈕扣,釦子"],["buy","買,購買"],["by","被,由;靠,用/經過;在旁邊"],["cabbage","甘藍菜"],["cabinet","櫥,櫃"],["cable","纜;鋼索;有線電視"],["cafeteria","自助餐館"],["cage","鳥籠,獸籠"],["cake","蛋糕"],["calendar","日曆"],["call","叫喊;打電話給/呼叫;通話"],["calm","鎮靜的,沈著的/鎮定下來"],["camera","照相機"],["camp","野營;營地/露營"],["campus","校園,校區"],["can","能,會"],["Canada","加拿大"],["Canadian","加拿大的/加拿大人"],["cancel","刪去;取消,廢除"],["cancer","癌症"],["candle","蠟燭"],["candy","糖果"],["cap","無邊便帽/蓋,罩"],["captain","船長"],["car","汽車"],["card","卡片"],["care","照料;關懷/關心;介意"],["career","職業;經歷;生涯"],["careful","仔細的;小心的"],["careless","粗心的,疏忽的"],["carpet","地毯"],["carrot","胡蘿蔔"],["carry","挑,抱,提,扛;運送,搬運"],["cartoon","卡通"],["case","事例;案件"],["cash","現金/把…兌現"],["cassette","卡式磁帶"],["castle","城堡"],["cat","貓"],["catch","接住,抓住;趕上/捕獲物"],["cause","導致,引起/原因;起因"],["CD","雷射唱片;光盤"],["ceiling","天花板"],["celebrate","慶祝"],["cell","單人牢房;細胞"],["cent","分(貨幣單位)"],["center","中心;中央/使集中"],["centimeter","公分"],["central","中心的,中央的"],["century","世紀;一百年"],["cereal","穀類加工食品;麥片"],["certain","確鑿的,無疑的;可靠的"],["certainly","無疑地;必定;確實"],["chair","椅子"],["chairman","主席"],["chalk","粉筆"],["chance","機會"],["change","變化;零錢/改變;更改"],["channel","海峽;頻道,波段"],["chapter","(書籍的)章,回"],["character","品質;性格;特性"],["charge","費用,索價/索價;控告"],["chart","圖,圖表;曲線圖"],["chase","追逐;追捕"],["cheap","便宜的"],["cheat","欺騙;作弊"],["check","檢查;支票/檢查"],["cheer","歡呼,喝采"],["cheese","乳酪"],["chemical","化學製品/化學的"],["chess","西洋棋"],["chicken","雞;雞肉"],["chief","最重要的,主要的/首領;長官"],["child","小孩,兒童"],["childhood","幼年時期"],["childish","孩子氣的;幼稚的"],["childlike","天真的;單純的"],["chin","下巴"],["China","中國"],["Chinese","中國的;中文的/中國人;中文"],["chocolate","巧克力"],["choice","選擇"],["choose","選擇;挑選"],["chopstick","筷子"],["Christmas","聖誕節,耶誕節"],["chubby","圓胖的;豐滿的"],["church","教堂"],["circle","圓;圓圈"],["citizen","市民,居民;公民"],["city","城市,都市,市"],["claim","要求;認領;索取"],["clap","拍(手),鼓(掌)"],["class","階級;班級;(一節)課"],["classic","典型的/名著;傑作"],["classical","古典派的"],["classmate","同班同學"],["clean","清潔的/把…弄乾淨"],["clear","清澈的,透明的/清除;收拾"],["clerk","辦事員,職員;店員"],["clever","聰明的,伶俐的"],["climate","氣候"],["climb","爬,攀登/爬升"],["clock","時鐘"],["close","關閉;蓋上/結束/近的;密切的/接近地"],["closet","壁櫥;衣櫥"],["clothes","衣服;服裝"],["cloudy","多雲的,陰天的"],["club","俱樂部"],["coach","教練;車廂"],["coast","海岸;沿海地區"],["coat","外套,大衣/給…塗上一層"],["cockroach","蟑螂"],["coffee","咖啡"],["coin","硬幣,錢幣"],["coke","可樂"],["cold","冷的,寒冷的/寒冷;感冒"],["collect","收集,採集"],["collection","收集,採集"],["college","大學;學院"],["color","色,色彩;顏色/著色"],["colorful","富有色彩的;鮮豔的"],["comb","梳子/用梳子梳理"],["come","來;來到"],["comfortable","使人舒服的,舒適的"],["comic","喜劇的/喜劇演員;連環漫畫"],["command","命令"],["comment","評註,意見/評論"],["common","普通的;常見的"],["company","公司,商號"],["compare","比較,對照"],["complain","抱怨,發牢騷"],["complete","使齊全;使完整/完整的;全部的"],["computer","電腦"],["concern","關心的事/涉及,關係到"],["confident","確信的;有信心的,自信的"],["confirm","證實;確定"],["conflict","衝突,抵觸,分歧"],["Confucius","孔子"],["confuse","把…弄糊塗,使困惑"],["congratulation","祝賀,慶賀"],["consider","考慮,細想"],["contact","接觸/與…聯繫"],["contain","包含;容納"],["continue","繼續,持續;延伸"],["contract","訂契約/契約;合同"],["control","控制;支配"],["convenient","合宜的;方便的;便利的"],["conversation","會話"],["cook","烹調,煮/廚師"],["cookie","甜餅乾"],["cool","涼快的;冷靜的/使涼快;使冷卻"],["copy","抄本,副本/抄寫;複製"],["corn","玉米"],["corner","角;街角"],["correct","正確的,對的/改正;糾正"],["cost","費用;成本/花費"],["cotton","棉,棉花"],["couch","長沙發"],["cough","咳嗽"],["could","can的過去式"],["count","計算,數/計數"],["country","國家;國土;鄉下"],["countryside","鄉間,農村"],["county","縣;郡"],["couple","一對,一雙;夫婦"],["courage","膽量,勇氣"],["course","課程,科目"],["court","法庭,法院;(網球)場地"],["cousin","堂(表)兄弟姐妹"],["cover","遮蓋;覆蓋/遮蓋物;蓋子"],["cow","母牛"],["crab","蟹;蟹肉"],["crayon","蠟筆"],["crazy","瘋狂的"],["cream","奶油"],["create","創造;創作;設計"],["crime","罪,罪行"],["crisis","危機;緊急關頭;轉折點"],["cross","越過,渡過/十字形記號"],["crowd","人群"],["crowded","擁擠的"],["cruel","殘忍的,殘酷的"],["cry","哭;叫喊,呼叫"],["culture","文化"],["cup","杯子"],["cure","治療;痊癒/治癒"],["curious","好奇的"],["current","現時的,當前的/水流;趨勢,潮流"],["curtain","簾;窗簾;門簾"],["curve","曲線,弧線/使彎曲"],["custom","習俗,慣例"],["customer","顧客"],["cut","切;割;剪;砍/傷口;削減"],["cute","漂亮的,可愛的"],["dad","爸爸"],["daily","每日的/每日"],["damage","損害"],["dance","跳舞"],["danger","危險"],["dangerous","危險的"],["dark","暗的/黑暗"],["data","資料"],["date","日期;約會/確定…的年代"],["daughter","女兒"],["dawn","黎明/破曉"],["day","一天,日"],["dead","死的"],["deaf","聾的"],["deal","發牌;經營;處理/交易"],["dear","親愛的/親愛的(人)"],["death","死亡"],["debate","辯論,討論"],["debt","債,借款"],["December","十二月"],["decide","決定"],["decision","決定"],["decorate","裝飾"],["decrease","減少"],["deep","深的/深深地"],["deer","鹿"],["degree","度,度數;程度;等級"],["delay","耽擱"],["delicious","美味的"],["deliver","投遞;傳送"],["democracy","民主"],["democratic","民主的"],["dentist","牙醫"],["deny","否認"],["department","部;司;局;處;科;部門"],["depend","依靠,依賴"],["describe","描寫"],["desert","拋棄/沙漠"],["design","設計"],["desire","慾望,渴望/渴望;要求"],["desk","書桌"],["dessert","餐後甜點"],["determine","決定"],["develop","使成長;使發達;發展"],["dial","打電話給/撥號盤"],["diamond","鑽石;菱形"],["diary","日記"],["dictionary","字典"],["die","死"],["diet","飲食,食物/節食"],["difference","差別"],["different","不同的"],["difficult","困難的"],["difficulty","困難"],["dig","掘(土);挖(洞)"],["diligent","勤勉的"],["dinner","晚餐"],["dinosaur","恐龍"],["diplomat","外交官"],["direct","直接的/指揮;主持"],["direction","方向;方位"],["director","主管;指揮;導演"],["dirty","髒的/弄髒"],["disappear","消失"],["discover","發現"],["discuss","討論"],["discussion","討論"],["dish","碟,盤;一盤菜;菜餚"],["dishonest","不誠實的"],["distance","距離"],["divide","分開,分割;分配"],["division","分開;分配;分裂"],["dizzy","頭暈目眩的"],["do","做,幹,實行/助動詞"],["doctor","醫生;博士"],["document","公文,文件"],["dog","狗"],["doll","洋娃娃"],["dollar","(美,加等國)元"],["dolphin","海豚"],["donkey","驢"],["door","門"],["dot","點,小圓點"],["double","兩倍的;雙的/使加倍/加倍"],["Double Tenth Day","國慶日"],["doubt","懷疑"],["doughnut","甜甜圈"],["donut","甜甜圈"],["down","向下/往…下方/下降/情緒低落"],["downstairs","在樓下;往樓下/樓下的"],["downtown","在(往)城市商業區/商業區的/城市商業區"],["dozen","一打"],["Dr.","doctor的縮寫;博士,醫生"],["dragon","龍"],["Dragon-boat Festival","端午節"],["drama","(一齣)戲,戲劇"],["draw","畫,繪製"],["drawer","抽屜"],["dream","夢/做夢;夢見"],["dress","給…穿衣;打扮/連衣裙,洋裝"],["dresser","梳妝臺"],["drink","喝/飲料"],["drive","駕駛(汽車)/駕車旅行;兜風"],["driver","司機"],["drop","使滴下/(一)滴"],["drug","藥品"],["drugstore","藥房,雜貨店"],["drum","鼓"],["dry","乾的/把…弄乾"],["dryer","烘乾機;吹風機"],["duck","鴨;鴨肉"],["dumb","啞的;愚蠢的"],["dumpling","餃子"],["during","在…的整個期間"],["duty","責任;義務;本分"],["each","各個;每個/各自的"],["eagle","鷹"],["ear","耳"],["early","早的/早"],["earn","賺得"],["earth","地球"],["east","東,東方/向東方/東方的"],["Easter","(基督教)復活節"],["eastern","東的;東方的;東部的"],["easy","容易的"],["eat","吃"],["edge","邊緣"],["education","教育"],["effect","效果,效力;影響/造成;產生"],["effective","有效的"],["effort","努力,盡力"],["egg","蛋"],["eight","八"],["eighteen","十八"],["eighty","八十"],["either","(否定句)也/任何一個/任一的/或者"],["elder","長者,前輩/年齡較大的"],["elect","選舉;推選"],["election","選舉;當選"],["electric","電的;導電的;發電的"],["element","元素;要素,成分"],["elephant","象"],["eleven","十一"],["else","其他,另外/其他的"],["e-mail","電子郵件"],["embarrass","使不好意思"],["emotion","感情"],["emphasize","強調,著重"],["employ","雇用"],["empty","空的/使成為空的"],["encourage","鼓勵;慫恿"],["end","末端;盡頭/結束;終止"],["enemy","敵人"],["energy","活力;精力"],["engine","引擎"],["engineer","工程師"],["England","英國"],["English","英國的;英語的/英語;英國人"],["Englishman","英國人"],["enjoy","欣賞;享受;喜愛"],["enough","足夠地/足夠的/足夠"],["enter","進入"],["entire","全部的,整個的"],["entrance","入口"],["envelope","信封"],["environment","環境"],["envy","妒忌;羨慕"],["equal","相等的/等於/相等的事物"],["eraser","黑板擦;橡皮擦"],["error","錯誤"],["especially","特別;尤其"],["Europe","歐洲"],["European","歐洲的/歐洲人"],["eve","前夕"],["even","甚至;連/平坦的;平均的"],["evening","傍晚;晚上"],["event","事件;(比賽)項目"],["ever","在任何時候;從來;至今"],["every","每一,每個"],["everybody","每個人"],["everyone","每人"],["everything","每件事"],["everywhere","到處"],["evil","邪惡/邪惡的"],["exact","確切的"],["exam","考試"],["examine","檢查"],["example","例子;樣本;樣品"],["excellent","出色的;傑出的"],["except","除了;要不是/除…之外"],["excite","刺激;使興奮;使激動"],["excited","興奮的;激動的"],["exciting","令人興奮的;令人激動的"],["excuse","辯解;理由;藉口/原諒"],["exercise","運動;練習;習題"],["exist","存在"],["exit","出口/出去"],["expect","預計;期待"],["expensive","高價的;昂貴的"],["experience","經驗/經歷;體驗"],["expert","專家"],["explain","解釋;說明"],["export","輸出,出口"],["express","表達/快車;快遞/快遞的;明確的"],["extra","額外的"],["eye","眼睛"],["face","臉,面孔/面向;正對"],["fact","事實"],["factory","工廠"],["fail","失敗"],["failure","失敗"],["fair","公正的;公平的/商品展覽會;集市"],["fall","秋天/落下;跌倒"],["false","不正確的"],["family","家,家庭;家人"],["famous","著名的,出名的"],["fan","扇子;風扇;(運動,電影)迷"],["fancy","別緻的;花俏的"],["fantastic","極好的;想像中的"],["far","遙遠地/遙遠的;久遠的"],["farm","農場"],["farmer","農夫"],["fashionable","流行的,時尚的;時髦的"],["fast","快的/快,迅速"],["fat","肥胖的/脂肪"],["father","父親"],["faucet","水龍頭"],["fault","缺點,毛病,缺陷"],["favor","支持;有利於/贊成;恩惠"],["favorite","特別喜愛的/特別喜愛的人(或物)"],["fear","害怕,恐懼/害怕,畏懼"],["February","二月"],["fee","酬金,服務費"],["feed","餵(養);飼(養)"],["feel","摸,觸;感覺;感知"],["feeling","感覺"],["fellow","男人;傢伙/同伴的;同事的"],["female","女(性)的/女人"],["fence","柵欄;籬笆"],["festival","節日,喜慶日"],["fever","發燒"],["few","很少數;幾乎沒有"],["field","原野;運動場"],["fifteen","十五"],["fifty","五十"],["fight","打仗;打架;爭吵"],["figure","外形;人物;數字/計算"],["fill","裝滿;填滿;使充滿"],["film","軟片;膠捲;電影"],["final","最後的/決賽;期末考"],["finally","最後,終於"],["find","找到,尋得;發現"],["fine","美好的;晴朗的;健康的/處…以罰金/罰金"],["finger","手指"],["finish","結束;完成/結束"],["fire","火/開(槍);解雇,開除"],["firm","商號,公司/堅固的;堅決的"],["first","第一的/先,首先/第一"],["fish","魚;魚類/捕魚;釣魚"],["fisherman","漁夫"],["fit","(衣服)合…身;與…相稱"],["five","五"],["fix","使固定;修理"],["flag","旗"],["flashlight","手電筒"],["flat","公寓大樓/平的,平坦的"],["flight","飛翔,飛行;(飛機的)班次"],["floor","地板,地面;(樓房的)層"],["flour","麵粉"],["flow","流/流動"],["flower","花"],["flu","流行性感冒"],["flute","長笛"],["fly","飛;飛行/蒼蠅"],["focus","使聚焦/焦點,焦距"],["fog","霧"],["follow","跟隨"],["following","接著的,其次的/在…以後/一批追隨者"],["food","食物"],["fool","傻瓜/愚弄;欺騙"],["foolish","愚蠢的"],["foot","腳,足"],["football","橄欖球;足球"],["for","為,為了/因為,由於"],["force","力,力量/強迫,迫使"],["foreign","外國的"],["foreigner","外國人"],["forest","森林"],["forget","忘記"],["forgive","原諒,寬恕"],["fork","叉"],["form","形狀;外形;表格/形成;構成"],["formal","正式的"],["former","從前的;前任的"],["forty","四十"],["forward","向前/前面的"],["four","四"],["fourteen","十四"],["fox","狐狸"],["France","法國"],["frank","坦白的"],["free","自由的;免費的;空閒的/使自由"],["freedom","自由"],["freezer","冷藏箱;冰箱"],["French","法國的;法語的/法國人;法語"],["fresh","新鮮的"],["Friday","星期五"],["friend","朋友"],["friendly","友好的"],["friendship","友誼"],["frighten","使驚恐,使駭怕"],["frisbee","飛盤"],["frog","青蛙"],["from","從…起,始於"],["front","前面;正面/前面的"],["fruit","水果"],["fry","油煎,油炸/油炸物;炸薯條"],["full","滿的;吃飽的"],["fun","娛樂,樂趣/有趣的,愉快的"],["function","功能,作用/運行;起作用"],["funny","有趣的;滑稽可笑的"],["furniture","傢俱"],["further","更遠地/更遠的"],["future","未來,將來/未來的"],["gain","得到/獲得"],["game","遊戲;(比賽的)一局"],["garage","車庫"],["garbage","垃圾"],["garden","花園;菜園"],["gas","氣體;瓦斯"],["gasoline","汽油"],["gate","大門"],["gather","收集;召集"],["general","一般的,普遍的/將軍"],["generation","世代,一代"],["generous","慷慨的,大方的"],["genius","天資,天賦;天才"],["gentle","溫和的;和善的"],["gentleman","紳士"],["geography","地理學"],["German","德國的;德語的/德國人;德語"],["Germany","德國"],["gesture","姿勢;手勢/做手勢"],["get","獲得"],["ghost","鬼"],["giant","巨大的/巨人"],["gift","禮品;天賦;才能"],["girl","少女,女孩"],["give","給"],["glad","高興的"],["glass","玻璃;玻璃杯"],["glove","手套"],["glue","膠水/黏牢"],["go","去;離去"],["goal","(賽跑)終點;目的,目標"],["goat","山羊"],["God","上帝,造物主"],["gold","金"],["golden","金色的;金製的"],["golf","高爾夫球運動"],["good","好的;有益的/利益;好處"],["good-bye","再見"],["goose","鵝;鵝肉"],["government","政府"],["grade","等級;級別;成績"],["gram","(重量單位)克"],["grand","雄偉的;堂皇的"],["granddaughter","孫女;外孫女"],["grandfather","祖父;外祖父"],["grandmother","祖母;外祖母"],["grandson","孫子;外孫"],["grape","葡萄"],["grass","草"],["gray","灰色的/灰色"],["great","偉大的"],["greedy","貪食的;貪婪的"],["green","綠的/綠色"],["greet","問候,迎接"],["ground","地面"],["group","群;組;類"],["grow","成長,生長;種植,栽培"],["growth","生長,成長"],["guard","哨兵;衛兵/保衛;守衛"],["guava","番石榴"],["guess","猜測;推測"],["guest","客人"],["guide","嚮導,導遊/引導;指導"],["guitar","吉他"],["gun","槍;砲"],["guy","傢伙;朋友;小伙子"],["gym","體育館"],["habit","習慣"],["hair","頭髮"],["haircut","理髮"],["half","一半/一半的/一半"],["hall","會堂,大廳"],["Halloween","萬聖節前夕(10月31日)"],["ham","火腿"],["hamburger","漢堡"],["hammer","鐵鎚"],["hand","手/面交,給;攙扶"],["handkerchief","手帕"],["handle","操作;觸,拿/柄,把手"],["handsome","(男子)英俊的"],["hang","把…掛起"],["hanger","衣架;掛鉤"],["happen","(偶然)發生"],["happy","快樂的"],["hard","硬的;困難的/努力地;猛烈地"],["hardly","幾乎不"],["hat","(有邊的)帽子"],["hate","仇恨,憎恨"],["have","有;吃;喝/已經;曾經"],["he","他"],["head","頭/率領"],["headache","頭痛"],["health","健康"],["healthy","健康的"],["hear","聽見;聽"],["heart","心臟"],["heat","熱度;溫度/把…加熱"],["heater","加熱器,暖氣機"],["heavy","重的"],["height","高,高度;身高"],["helicopter","直升飛機"],["hello","喂,你好"],["help","幫助"],["helpful","有幫助的"],["hen","母雞"],["her","她的/她"],["here","這裡,在這裡"],["hero","英雄"],["hers","她的東西"],["herself","她自己"],["hey","嗨;喂"],["hi","嗨;你好"],["hide","把…藏起來,隱藏"],["high","高的/高,向高處"],["highway","公路;幹道"],["hike","徒步旅行,遠足"],["hill","小山;丘陵"],["him","他(受格)"],["himself","他自己"],["hip","臀部"],["hippopotamus","河馬"],["hire","租,雇用/租用,雇用"],["his","他的"],["history","歷史"],["hit","打,打擊;碰撞"],["hobby","業餘愛好,癖好,嗜好"],["hold","握著;抓住"],["hole","洞;破洞"],["holiday","節日,假日"],["home","家/在家;回家/家庭的"],["homesick","懷鄉病的,思家的"],["homework","(學生的)家庭作業"],["honest","誠實的;正直的"],["honesty","正直;誠實;坦率"],["honey","蜂蜜"],["Hong Kong","香港"],["hop","跳過,躍過/單足跳"],["hope","希望,盼望"],["horrible","可怕的"],["horse","馬"],["hospital","醫院"],["host","主人/主辦,主持"],["hot","熱的;辣的"],["hotel","旅館;飯店"],["hour","小時;時刻"],["house","房子;住宅/給…房子住"],["how","怎樣,怎麼"],["however","無論如何/然而,可是,不過"],["Hualien","花蓮"],["huge","龐大的;巨大的"],["human","人的;人類的/人"],["humble","謙遜的;謙恭的"],["humid","潮濕的"],["humor","幽默感"],["humorous","幽默的"],["hundred","一百"],["hunger","餓,飢餓"],["hungry","飢餓的;渴求的"],["hunt","獵取/打獵"],["hunter","獵人"],["hurry","使趕緊;催促/急忙;倉促"],["hurt","使受傷;使疼痛"],["husband","丈夫"],["I","我"],["ice","冰"],["idea","主意"],["if","如果;假如,要是"],["ignore","忽視"],["ill","生病的"],["image","像,肖像;影像"],["imagine","想像"],["impolite","無禮的"],["import","進口,輸入"],["importance","重要"],["important","重要的"],["impossible","不可能的"],["improve","改進,改善"],["in","在…裡/在裡頭/在裡面的"],["inch","英吋"],["include","包括,包含"],["including","包括;包含"],["income","收入"],["increase","增大;增加"],["independent","獨立的"],["indicate","指示;指出"],["individual","個人的,個體的/個人;個體"],["industry","工業;產業"],["influence","影響,作用/影響,感化"],["information","報告;消息;資訊"],["injury","傷害;損害"],["ink","墨水;油墨;墨汁"],["insect","昆蟲"],["inside","在…的裡面/在裡面/內部,裡面"],["insist","堅持"],["inspire","鼓舞,激勵"],["instance","例子,實例"],["instant","立即的,即刻的/頃刻,一剎那"],["instrument","儀器;器具;樂器"],["intelligent","有才智的;聰明的"],["interest","興趣;利息/使發生興趣"],["interested","感興趣的"],["international","國際性的"],["Internet","網際網路"],["interrupt","打斷(講話)"],["interview","接見,會見;面試"],["into","到…裡"],["introduce","介紹"],["invent","發明,創造"],["investigate","調查,研究"],["invitation","邀請"],["invite","邀請"],["iron","鐵;熨斗/熨,燙平"],["is","(第三人稱單數現在式)是"],["island","島"],["it","它"],["item","項目;品目;(新聞)一則"],["its","它的"],["itself","它自己"],["jacket","夾克,上衣"],["jam","果醬;擁擠,堵塞"],["January","一月"],["Japan","日本"],["Japanese","日本的;日語的/日本人;日語"],["jazz","爵士樂(舞)"],["jealous","妒忌的"],["jeans","牛仔褲"],["jeep","吉普車"],["job","工作;職業"],["jog","慢跑;輕搖"],["join","連結;參加"],["joint","連接的/接頭;關節"],["joke","玩笑/開玩笑"],["journalist","新聞工作者,新聞記者"],["joy","歡樂"],["judge","法官/審判;判決"],["juice","(水果,蔬菜的)汁"],["July","七月"],["jump","跳;跳躍"],["June","六月"],["just","正好,恰好;僅僅;剛才"],["kangaroo","袋鼠"],["Kaohsiung","高雄"],["keep","持有,保有;保持"],["ketchup","番茄醬"],["key","鑰匙;關鍵/關鍵的"],["kick","踢"],["kid","小孩"],["kill","殺死;宰"],["kilogram","公斤"],["kilometer","公里"],["kind","親切的;和藹的/種類"],["kindergarten","幼稚園"],["king","國王"],["kingdom","王國"],["kiss","吻"],["kitchen","廚房"],["kite","風箏"],["kitten","小貓"],["knee","膝,膝蓋"],["knife","刀,小刀"],["knock","相撞,碰擊;敲"],["know","知道;了解"],["knowledge","知識"],["koala","無尾熊"],["Korea","韓國"],["Korean","韓國的;韓語的/韓國人;韓語"],["lack","缺少;需要的東西/缺少"],["lady","女士"],["lake","湖"],["lamb","小羊"],["lamp","燈"],["land","陸地/登陸;降落"],["language","語言"],["Lantern Festival","元宵節"],["large","大的,寬大的;大規模的"],["last","最後的;僅剩的/最後的人(或東西)"],["late","遲的/遲到"],["later","較晚地;後來"],["latest","最新的;最近的"],["laugh","笑;嘲笑/笑,笑聲"],["law","法,法律"],["lawyer","律師"],["lay","放,擱"],["lazy","懶散的,怠惰的"],["lead","引導;領路/鉛;指導,榜樣"],["leader","領袖,領導者,指揮者"],["leadership","領導;領導者的地位"],["leaf","葉子"],["learn","學習;學會"],["least","最小;最少/最小的;最少的"],["leave","離開(某處)/准假;休假"],["left","左方的/左,左邊/在左邊;向左"],["leg","腿,足;小腿"],["legal","法律上的,有關法律的"],["lemon","檸檬"],["lend","把…借給"],["length","長度"],["less","較小地,較少地"],["lesson","功課;課業"],["let","允許,讓"],["letter","信,函件;字母"],["lettuce","萵苣"],["level","水平線;能力;級別/水平的,平的"],["library","圖書館,圖書室"],["lick","舔,舐;舔吃"],["lid","蓋子"],["lie","躺,臥;撒謊/謊話"],["life","生命;生存"],["lift","舉起;抬起/提,吊,升,舉"],["light","燈;光線/變亮/明亮的;輕的/輕地"],["lightning","閃電,電光"],["like","像,如/喜歡"],["likely","很可能的/很可能"],["limit","限制;限定/界線;界限"],["line","繩,線,索/用線標示;劃線於"],["link","環,節/連接,結合;聯繫"],["lion","獅子"],["lip","嘴唇"],["liquid","液體/液體的;液態的"],["list","表;名冊;目錄/把…編列成表"],["listen","聽,留神聽"],["liter","公升"],["little","小的;小巧可愛的/沒有多少/少"],["live","活;居住/活的;現場直播的"],["loaf","(一條或一塊)麵包"],["local","地方性的;當地的/當地居民,本地人"],["lock","鎖,鎖上/鎖"],["London","倫敦"],["lonely","孤獨的,單獨的"],["long","長的;遠的/長久地"],["look","看/看;瞥"],["lose","失,丟失,喪失"],["loser","遺失者;損失者;輸家"],["loss","喪失;遺失"],["lot","很多,多數,多量"],["loud","大聲的,響亮的/大聲地"],["love","愛,熱愛;愛戴;疼愛"],["lovely","秀美動人的,可愛的"],["lover","戀人,情人"],["low","低的,矮的;淺的"],["lucky","幸運的,好運的"],["lunch","午餐"],["ma'am","女士(尊稱)"],["machine","機器;機械"],["mad","發瘋的,發狂的"],["magazine","雜誌,期刊"],["magic","巫術的;魔術的/魔法,巫術"],["magician","魔術師,變戲法的人"],["mail","郵遞;郵政/郵寄"],["mailman","郵差,郵遞員"],["main","主要的,最重要的"],["maintain","維持;保持;使繼續"],["major","較大的;較多的/成年人/主修"],["make","做;製造;建造"],["male","男性的,男子的/男子"],["mall","購物中心"],["man","男人"],["manager","負責人;主任,經理"],["Mandarin","中國的官話(北京話);國語"],["mango","芒果;芒果樹"],["manner","方式,方法;態度"],["many","許多的,多的/許多人;許多"],["map","地圖"],["March","三月"],["mark","做記號於;標明/記號;符號;標記"],["marker","簽字筆;麥克筆"],["marriage","結婚,婚姻"],["married","已婚的,有配偶的"],["marry","娶;嫁,和…結婚"],["marvelous","令人驚歎的;非凡的"],["mask","假面具;偽裝;遮蔽物"],["mass","團,塊,堆,群/大眾的,民眾的"],["master","主人;雇主;戶主"],["mat","地蓆;草蓆;墊子"],["match","比賽,競賽;配對/使較量"],["material","材料,原料"],["math","數學"],["matter","事情;問題;事件/有關係,要緊"],["maximum","最大的;最多的/最大量,最大限度"],["may","可能,也許"],["May","五月"],["maybe","大概,或許,可能"],["me","我(受格)"],["meal","膳食;一餐"],["mean","表示…的意思/小氣的;刻薄的"],["meaning","意思;含義"],["means","手段,方法;工具"],["measure","尺寸;度量單位/測量;計量"],["meat","(食用的)肉"],["mechanic","技工"],["medicine","藥"],["medium","中間/中間的"],["meet","遇見"],["meeting","會議"],["melon","瓜"],["member","成員;會員"],["memory","記憶"],["menu","菜單"],["message","口信,信息"],["metal","金屬"],["meter","公尺"],["method","方法"],["microwave","微波;微波爐/用微波爐熱(食物)"],["middle","中部的,中間的/中部,中央"],["midnight","午夜;子夜/半夜的"],["might","(may的過去式)可能;可以"],["mile","英里,哩"],["military","軍事的/軍人;軍隊,軍方"],["milk","牛奶"],["million","百萬;百萬元"],["mind","頭腦,智力/注意,留意;介意"],["mine","我的東西"],["minor","較小的,較少的/未成年人/副修"],["minus","減(去)/負的/負號,減號"],["minute","分(鐘)"],["mirror","鏡子"],["miss","未得到;想念,惦記;錯過"],["Miss","小姐"],["missing","缺掉的;失蹤的"],["mistake","錯誤,過失/弄錯,誤解"],["mix","使混和/混和,攪和"],["model","模型;模特兒/做…的模型"],["modern","現代的;近代的"],["moment","瞬間;片刻"],["Monday","星期一"],["money","錢;貨幣"],["monkey","猴子"],["monster","怪物,妖怪"],["month","月;一個月的時間"],["monthly","每月的/每月/月刊"],["moon","月球"],["mop","拖把/用拖把拖洗"],["more","更/更多的數量/更多的"],["morning","早晨;上午"],["mosquito","蚊子"],["most","最/最大量/最多的"],["mother","母親/像母親一般地照料"],["Mother's Day","母親節"],["motion","運動,移動/打手勢示意"],["motorcycle","摩托車"],["mountain","山"],["mouse","鼠;滑鼠"],["mouth","(人,動物的)嘴"],["move","使移動,搬動/動,移動"],["movement","動作"],["movie","電影,影片"],["Mr.","先生"],["Mrs.","夫人,太太"],["MRT","大眾捷運系統"],["Ms.","女士"],["MTV","音樂電視"],["much","許多,大量/非常;很/許多的"],["mud","泥;泥漿"],["museum","博物館"],["music","音樂"],["musician","音樂家"],["must","必須,得"],["my","我的"],["myself","我自己"],["nail","釘子/釘,將…釘牢"],["name","名字/給…取名"],["napkin","餐巾"],["narrow","狹窄的/限制;縮小(範圍)"],["nation","國家"],["national","全國性的"],["natural","自然的"],["nature","自然;自然界"],["naughty","頑皮的,淘氣的"],["near","在…附近/近的/近,接近"],["nearly","幾乎,差不多"],["necessary","必要的,必需的"],["neck","頸,脖子"],["necklace","項鍊"],["need","需要/必要/需要,必須"],["needle","針/(用話)刺激"],["negative","否定的;否認的/否定;否定的回答"],["neighbor","鄰居/住在附近"],["neither","也不/無一個/兩者都不/既不…也不"],["nephew","姪兒;外甥"],["nervous","神經質的;緊張不安的"],["nest","巢;窩;穴/築巢"],["never","從未;永不;決不"],["new","新的;新鮮的;新型的"],["New Year's Day","新年"],["New Year's Eve","除夕夜"],["New York","紐約"],["news","新聞;消息;報導"],["newspaper","報紙"],["next","緊接在後的;下一個的/接下去,然後"],["nice","好的;美好的;可愛的"],["niece","姪女"],["night","夜;晚上"],["nine","九"],["nineteen","十九"],["ninety","九十"],["no","不,不是/沒有/否定;拒絕"],["nobody","無人,沒有人/小人物"],["nod","點頭"],["noise","聲響;喧鬧聲"],["noisy","喧鬧的,嘈雜的"],["none","一個也沒/毫不,決不"],["noodle","麵條"],["noon","正午,中午"],["nor","也不"],["north","北,北方/北方的/向北方"],["northern","(在)北方的;向北方的"],["nose","鼻"],["not","不"],["note","筆記;記錄/注意,注意到"],["notebook","筆記本;筆記型電腦"],["nothing","無事;無物;沒什麼"],["notice","公告,通知/注意,注意到"],["novel","(長篇)小說/新的,新穎的,新奇的"],["November","十一月"],["now","現在,目前,此刻"],["number","數,數字/編號"],["nurse","護士/看護,護理"],["obey","服從;聽從;遵守"],["object","物體/反對"],["occur","發生"],["ocean","海洋;海"],["o'clock","…點整"],["October","十月"],["of","…的,屬於"],["off","(離)開/離開…/離去的"],["offer","給予,提供/提供,提議"],["office","辦公室"],["officer","公務員,官員;高級職員"],["official","官員,公務員/官方的;公務上的"],["often","常常,時常"],["oil","油/在…塗油"],["OK","對;可以;不錯/同意;批准"],["old","老的,上了年紀的;舊的"],["omit","遺漏;省略;刪去"],["on","在…上/繼續"],["once","一次,一回/一旦…便"],["one","一"],["onion","洋蔥"],["only","只,僅僅/唯一的/可是,不過"],["open","開;打開/打開的"],["operate","操作;運轉;營運;動手術"],["operation","操作;運轉;經營;手術"],["opinion","意見,見解"],["opportunity","機會"],["or","或者;還是;否則"],["orange","橙,柳橙;橙色/橙色的"],["order","順序;命令/命令;定購;點菜"],["ordinary","通常的,平常的"],["organization","組織,機構"],["organize","組織;安排"],["other","另一個的;其餘的/另一個人(或物)"],["our","我們的"],["ours","我們的東西"],["out","出外;在外;向外/外側的/通過…而出"],["outside","在…外/在外面/外邊的/外面,外部"],["oven","烤箱"],["over","在…之上/在上方/結束的"],["overpass","天橋;高架道"],["overseas","(在)海外的/在(向)海外"],["own","有,擁有/自己的"],["owner","物主;所有人"],["ox","牛"],["P.M.","下午;午後"],["pack","裝(箱);捆紮/包;捆;包裹"],["package","包裹"],["page","(書等的)頁"],["pain","痛,疼痛;痛苦"],["painful","疼痛的;引起痛苦的"],["paint","油漆;塗以顏色/油漆,塗料"],["painter","(油)漆工;畫家"],["painting","上油漆;繪畫"],["pair","一對,一雙"],["pajamas","(寬大的)睡衣褲"],["pale","蒼白的,灰白的"],["pan","平底鍋"],["panda","貓熊"],["pants","褲子"],["papaya","木瓜"],["paper","紙;報紙"],["pardon","原諒,饒恕"],["parent","父親;母親"],["Paris","巴黎"],["park","公園;遊樂場/停放(車輛)"],["parrot","鸚鵡"],["part","一部分,部分"],["particular","特殊的;特定的"],["partner","伙伴,拍檔"],["party","聚會,集會,派對"],["pass","前進;通過/穿過;通行證"],["passenger","乘客,旅客"],["past","(時間)過;經過/過去,昔日/過去的"],["paste","漿糊;膏/用漿糊黏貼"],["path","小徑,小路"],["patient","有耐心的,能忍受的/病人"],["pattern","花樣,圖案;形態,樣式"],["pause","中斷,暫停;停頓"],["pay","付,支付;付款給/薪俸;報酬"],["PE","體育"],["peace","和平"],["peaceful","平靜的;和平的"],["peach","桃子"],["pear","梨"],["pen","筆,鋼筆"],["pencil","鉛筆"],["people","人們;人民"],["pepper","胡椒;辣椒"],["perfect","完美的"],["perhaps","大概,或許,可能"],["period","時期,期間;(一堂)課"],["person","人"],["personal","個人的,私人的"],["pet","寵物"],["Philippines","菲律賓"],["phone","電話/打電話給…"],["photo","照片"],["photograph","照片"],["photographer","攝影師"],["physics","物理學"],["piano","鋼琴"],["pick","挑選,選擇;採,摘"],["picnic","野餐/去野餐"],["picture","圖片;照片/想像;畫,拍攝"],["pie","派;餡餅"],["piece","一個,一張,一片;一塊"],["pig","豬;小豬"],["pigeon","鴿子"],["pile","堆積,疊;累積/堆;一堆"],["pillow","枕頭"],["pin","大頭針;別針/(用別針)別住;釘住"],["pineapple","鳳梨"],["pink","粉紅色的/粉紅色"],["pipe","管,導管;煙斗"],["pizza","披薩餅"],["place","地方,地點/放置,安置"],["plain","平原/簡樸的;樸素的/完全地"],["plan","計劃;方案/計劃;打算"],["plane","平面;飛機"],["planet","行星"],["plant","栽種;播種/植物,農作物"],["plate","盤子,盆,碟;一盤食物"],["platform","平臺;(鐵路)月臺"],["play","玩耍;遊戲;演奏/遊戲;比賽"],["player","遊戲的人;(球類)運動員;演奏者"],["playground","(學校的)操場,運動場;遊樂場"],["pleasant","令人愉快的;舒適的"],["please","使高興,使滿意/請"],["pleased","高興的,喜歡的;滿意的"],["pleasure","愉快,高興;滿足"],["plus","加,加上/正的/加號;正數"],["pocket","口袋/袖珍的;小型的/把…裝入袋內"],["poem","(一首)詩"],["point","把…指向;瞄準/尖端;(比賽)得分;點"],["poison","毒;毒藥/使中毒;毒死"],["police","警察,警方"],["policeman","警察,警員"],["policy","政策,方針"],["polite","有禮貌的,客氣的"],["pollute","污染,弄髒"],["pollution","污染"],["pond","池塘"],["pool","水塘,水池;游泳池"],["poor","貧窮的,貧困的;可憐的"],["popcorn","爆玉米花"],["popular","大眾的;受歡迎的"],["population","人口"],["pork","豬肉"],["position","位置,地點,方位/把…放在適當位置"],["positive","確定的;正面的;積極的"],["possible","可能的"],["post","郵件;柱;樁/郵寄,投寄"],["postcard","明信片"],["pot","罐;壺;鍋"],["potato","馬鈴薯"],["pound","磅"],["powder","粉,粉末/使成粉末"],["power","權力;力,力量"],["powerful","強有力的,強大的"],["practice","實行;(反覆的)練習"],["praise","讚美,表揚/讚揚,稱讚"],["pray","祈禱"],["precious","貴重的,寶貴的,珍貴的"],["prefer","寧可,寧願(選擇);更喜歡"],["prepare","準備"],["present","出席的,在場的/現在;禮物/呈現"],["president","總統"],["press","報刊;壓/按,壓,擠"],["pretty","漂亮的/相當,頗,很"],["price","價格,價錢/給…定價"],["priest","牧師;神父"],["primary","首要的,主要的;初級的/居首位的事物"],["prince","王子,親王"],["princess","公主;王妃"],["principal","校長"],["principle","原則;原理"],["print","印,印刷/印出的字"],["printer","印刷工;印表機"],["prison","監獄"],["prisoner","犯人,囚犯"],["private","個人的,私人的;私下的"],["prize","獎賞;獎品;獎金"],["probably","大概,或許,很可能"],["problem","問題,疑難問題"],["produce","生產,出產;製造;創作"],["product","產品,產物;產量"],["production","生產"],["professor","教授"],["program","節目單;節目,表演/為…安排節目"],["progress","前進;進步/前進;進行"],["project","方案,計劃,企劃"],["promise","允諾,答應/承諾,諾言"],["pronounce","發…的音"],["propose","提議,建議,提出"],["protect","保護,防護"],["protection","保護,防護"],["proud","驕傲的,有自尊心的"],["prove","證明,證實"],["provide","提供"],["public","公眾的/公眾,民眾"],["pull","拉,拖,牽,拽"],["pump","幫浦/打水"],["pumpkin","南瓜"],["punish","罰;懲罰,處罰"],["puppy","小狗,幼犬"],["purchase","買,購買"],["purple","紫的,紫紅的/紫色"],["purpose","目的,意圖"],["purse","錢包;(女用)手提包"],["push","推;推動,推進"],["put","放,擺,裝"],["puzzle","猜謎,智力競賽/使迷惑;使為難"],["quality","質,質量"],["quarter","四分之一;一刻鐘"],["queen","女王"],["question","問題;詢問/詢問;訊問"],["quick","快的,迅速的"],["quiet","安靜的;輕聲的;沈默的"],["quit","離開;退出"],["quite","完全,徹底;相當,頗"],["quiz","考查,測驗;提問"],["rabbit","兔子"],["race","和…競賽/賽跑;比賽;種族"],["radio","收音機"],["railroad","鐵路"],["rain","雨,雨水/下雨,降雨"],["rainbow","彩虹"],["rainy","下雨的;多雨的"],["raise","舉起,抬起;養育/加薪;提高"],["range","幅度;範圍;區域/排列"],["rapid","快的,迅速的"],["rare","稀有的,罕見的"],["rat","鼠"],["rather","相當,頗,有點兒"],["reach","抵達,到達;達到/可及之範圍"],["read","讀,閱讀"],["ready","準備好的"],["real","真的,真正的;真誠的"],["realize","領悟,了解,認識到;實現"],["really","真地,確實,實際上"],["reason","理由,原因,動機"],["receive","收到,接到"],["recent","新近的,最近的"],["recently","最近,新近,近來"],["record","記錄,記載"],["recover","重新獲得;恢復"],["rectangle","矩形,長方形"],["recycle","使再循環;再利用"],["red","紅的,紅色的/紅,紅色"],["refrigerator","冰箱"],["refuse","拒絕"],["regard","把…看作/注重,注意;關心"],["region","地區,地帶;行政區域"],["regret","懊悔;因…而遺憾/懊悔;抱歉"],["regular","規則的,有規律的;固定的"],["reject","拒絕,抵制"],["relative","相對的;與…有關係的/親戚,親屬"],["remember","記得,想起,回憶起"],["remind","提醒;使想起"],["rent","租金,租費/租用;出租"],["repair","修理;修補"],["repeat","重複;重做"],["reply","回答,答覆"],["report","報告;報導"],["reporter","記者"],["Republic of China","中華民國"],["require","需要"],["respect","敬重,尊敬"],["responsible","需負責任的,承擔責任的"],["rest","休息/休息;休息時間;剩餘部分"],["restaurant","餐館,飯店"],["restroom","廁所,休息室"],["result","結果;成果;效果/結果;導致"],["return","回,返回"],["review","再檢查;復習,溫習"],["revise","修訂;校訂"],["rice","稻,穀;米;米飯"],["rich","有錢的,富有的"],["ride","騎馬,乘車/騎;乘坐;搭乘"],["right","正確的,準確的/正確地"],["right","右的,右邊的/向右/右,右邊;權利"],["ring","按鈴;(鐘,鈴)鳴,響/環形物;戒指"],["rise","上升;升起;上漲;增加"],["river","江,河"],["road","路,道路,公路"],["rob","搶劫"],["robot","機器人"],["rock","搖滾樂;岩石/搖動;使搖晃"],["role","角色"],["roll","滾動;打滾"],["roof","屋頂;車頂"],["room","房間"],["root","(植物的)根/使生根;使固定"],["rope","繩,索"],["rose","玫瑰花"],["round","環繞地/圍繞/一輪,一回合/圓的"],["row","(一)列,(一)排/划船"],["royal","王室的"],["rub","擦,磨擦;使相擦"],["rubber","橡膠製成的/橡膠"],["rude","粗野的,粗魯的,無禮的"],["ruin","毀滅;崩潰/毀滅,毀壞"],["rule","規則,規定,條例/統治,管轄"],["ruler","統治者;管理者;尺"],["run","跑,奔/跑"],["rush","衝,奔,闖;使急速行動"],["Russia","俄羅斯"],["Russian","俄國的;俄語的/俄國人;俄語"],["sad","悲哀的;令人悲痛的"],["safe","安全的/保險箱"],["safety","安全,平安"],["sail","航行,(坐船)遊覽/帆,篷"],["sailor","船員;水手"],["salad","沙拉"],["sale","賣,出售"],["salesman","推銷員,外務員"],["salt","鹽"],["same","同樣的人(事物)/同一的"],["sample","樣品,樣本;試用品/抽樣檢查"],["sand","沙"],["sandwich","三明治"],["satisfy","使滿意,使高興;使滿足"],["Saturday","星期六"],["saucer","茶托;淺碟"],["save","救,挽救;節省;儲蓄"],["say","說,講,唸,誦"],["scale","刻度;尺度;等級;級別"],["scared","吃驚的,嚇壞的;恐懼的"],["scarf","圍巾;披巾;頭巾"],["scene","(戲劇)一場;(電影)鏡頭;景色"],["school","學校"],["science","科學"],["scientist","科學家"],["scooter","摩托車"],["score","給…打分/(比賽)得分,比數"],["screen","屏;幕;簾;隔板/掩蔽;遮護"],["sea","海,海洋"],["search","搜查,搜尋"],["season","季節"],["seat","座位/使就座"],["second","秒;第二名/第二的/居第二位"],["secret","祕密的,機密的/祕密,機密"],["secretary","祕書"],["section","切下的部分,片,塊;地區,地段"],["see","看見,看到"],["seed","種子"],["seek","尋找;探索;追求"],["seem","看來好像,似乎"],["seesaw","蹺蹺板"],["seldom","不常,很少;難得"],["select","選擇,挑選,選拔"],["selfish","自私的"],["sell","賣,銷售"],["semester","一學期"],["send","發送,寄"],["sense","感官;感覺;意識/感覺到,意識到"],["separate","個別的,不同的/分隔;分割;使分離"],["September","九月"],["serious","嚴重的;嚴肅的;認真的"],["servant","僕人,佣人,雇工"],["serve","為…服務;供應"],["service","服務;效勞;幫助"],["set","一套,一副/放,置;豎立/固定的"],["seven","七"],["seventeen","十七"],["seventy","七十"],["several","幾個的,數個的/幾個,數個"],["shake","搖,搖動;握(手)/搖動;震動"],["shall","(第一人稱,表示將來)將,會"],["shape","形狀;樣子/使成形;塑造"],["share","一份,份兒/均分;分攤;分配"],["shark","鯊魚"],["sharp","鋒利的;尖的"],["she","她"],["sheep","綿羊"],["sheet","床單;(紙等的)一張"],["shelf","(書櫥等的)架子"],["shine","發光;照耀"],["ship","船,艦/用船運"],["shirt","襯衫"],["shock","衝擊;震驚/使震動;使震驚"],["shoe","鞋"],["shoot","發射;射(門);投(籃)/發射;射擊"],["shop","商店/購物,逛商店"],["shore","岸,濱"],["short","短的;矮的"],["shot","射擊,開槍"],["should","應該,應當"],["shoulder","肩膀"],["shout","呼喊,喊叫/呼喊;喊叫聲"],["show","顯示;演出/展覽;表演"],["shower","陣雨;淋浴/下陣雨;洗淋浴"],["shrimp","(小)蝦"],["shut","關上,閉上,關閉"],["shy","怕羞的,羞怯的"],["sick","有病的;對…厭煩的"],["side","邊;面;側"],["sidewalk","人行道"],["sight","視覺;景色"],["sign","簽名於,簽署/標誌;暗號"],["silence","寂靜;沈默"],["silent","沈默的"],["silly","愚蠢的;糊塗的"],["silver","銀;銀色/銀的;銀色的"],["similar","相像的,相仿的,類似的"],["simple","簡單的,簡易的,簡明的"],["simply","簡單地,簡易地;簡明地"],["since","自…以來,從…至今;既然"],["sincere","衷心的,真誠的,真心實意的"],["sing","唱,唱歌"],["Singapore","新加坡"],["singer","歌唱家,歌手"],["single","單一的;單身的/單身者"],["sink","洗滌槽,水槽/(船)下沈;(日,月)落"],["sir","先生,閣下;老師;長官"],["sister","姐妹;姐姐,妹妹"],["sit","坐,坐著"],["six","六"],["sixteen","十六"],["sixty","六十"],["size","尺寸,大小"],["skate","冰鞋;溜冰鞋/滑冰,溜冰"],["ski","滑雪板/滑雪"],["skill","(專門)技術;技能"],["skillful","有技術的,熟練的"],["skin","皮膚"],["skinny","極瘦的"],["skirt","裙子"],["sky","天空"],["sleep","睡,睡覺/睡眠"],["sleepy","想睡的;瞌睡的"],["slender","修長的,苗條的;纖細的"],["slide","滑,滑動/滑,滑行"],["slim","苗條的;纖細的"],["slip","滑動,滑行/滑動;滑跤;失足"],["slippers","拖鞋"],["slow","慢的,緩緩的/使慢,放慢/慢慢地"],["small","小的;小型的"],["smart","伶俐的,機警的;精明的"],["smell","氣味;香味;嗅覺/嗅,聞"],["smile","微笑/微笑,笑容"],["smoke","煙/冒煙;抽(煙)"],["snack","小吃,點心/吃點心"],["snail","蝸牛"],["snake","蛇"],["sneakers","運動鞋"],["sneaky","鬼鬼祟祟的"],["snow","雪/下雪"],["snowy","雪的;下雪的;多雪的"],["so","這麼,那麼;也如此/因此,所以"],["soap","肥皂/用肥皂擦洗"],["soccer","足球"],["social","社會的;交際的"],["society","社會"],["socks","短襪,半統襪"],["soda","蘇打;汽水"],["sofa","沙發"],["soft","柔軟的"],["soldier","士兵;軍人"],["solution","解答;解決(辦法);解釋"],["solve","解決;解釋;闡明"],["some","一些,若干/某一,某些"],["somebody","某人,有人"],["someone","某人,有人"],["something","某事;某物"],["sometimes","有時,間或"],["somewhere","在某處;到某處"],["son","兒子"],["song","歌,歌曲"],["soon","不久,很快地"],["sore","痛的/痛處;瘡"],["sorry","感到難過的;抱歉的"],["sort","種類,品種,類型/把…分類"],["soul","靈魂,心靈"],["sound","聲音,響聲/使發聲,使響起"],["soup","湯"],["sour","酸的,酸味的"],["source","源頭;水源;來源"],["south","南,南方/在南方;向南方/南方的"],["southern","(在)南方的;向南方的"],["soy-sauce","醬油"],["space","空間;空地;太空"],["spaghetti","義大利麵條"],["speak","說話,講話"],["speaker","說話者;演講者;揚聲器"],["special","特別的,特殊的/特別的東西"],["speech","演說,演講,致詞"],["speed","速率,速度/加速;快行"],["spell","用字母拼;拼寫"],["spelling","拼字;拼寫"],["spend","花(錢),花費;度過"],["spider","蜘蛛"],["spirit","精神,心靈"],["spoon","匙,湯匙"],["sport","運動"],["spot","斑點;污點/使沾上污點,弄髒"],["spread","伸展,延伸;傳開;蔓延"],["spring","春天;泉"],["square","正方形;(方形)廣場/正方形的"],["stage","舞臺"],["stairs","樓梯"],["stamp","郵票/貼郵票於;蓋章於"],["stand","站立,站著/候車站;攤子"],["standard","標準,水準;規格/標準的"],["star","星;星號/當明星,主演"],["start","出發,起程;開始/出發;起始"],["state","狀況;狀態;(美國的)州"],["station","車站;站,所,局,署"],["stationery","文具"],["stay","停留;繼續,保持/停留,逗留"],["steak","牛排"],["steal","偷,竊取"],["steam","蒸汽,水蒸汽/蒸,煮"],["step","腳步/跨步;踏(進)"],["stick","枝條;棍,棒,杖;手杖"],["still","還,仍舊"],["stingy","吝嗇的,小氣的"],["stomach","胃;肚子,腹部"],["stomachache","胃痛;腹痛"],["stone","石,石頭"],["stop","停止;中止/停止;停車"],["store","店舖,店"],["store","貯存"],["storm","暴風雨"],["stormy","暴風雨的;多風暴的"],["story","故事;傳聞"],["stove","火爐,暖爐"],["straight","直,挺直地/筆直的;挺直的"],["strange","奇怪的,奇妙的"],["stranger","陌生人"],["straw","稻草;吸管"],["strawberry","草莓"],["stream","小河,溪流"],["street","街,街道"],["stress","強調,著重/壓力;緊張"],["strike","打,擊/打擊;攻擊"],["strong","強壯的,強健的"],["struggle","奮鬥;鬥爭"],["student","學生"],["study","學習;研究;書房/學習;研究"],["stupid","愚蠢的,笨的"],["style","風格,作風"],["subject","主題;題目;科目"],["subway","地下鐵;地下鐵火車"],["succeed","成功,辦妥"],["success","成功;成就"],["successful","成功的;結果圓滿的"],["such","這樣的,此類的/這樣的人(或事物)"],["sudden","突然的;意外的"],["suddenly","意外地;忽然;冷不防"],["sugar","(食用)糖"],["suggest","建議,提議"],["suit","(一套)衣服/合適,適當"],["summer","夏天"],["sun","太陽"],["Sunday","星期日"],["sunny","陽光充足的"],["super","特級的,特佳的"],["supermarket","超級市場"],["supper","晚餐,晚飯"],["supply","供給,供應"],["support","支撐,支托;支持"],["sure","確信的,有把握的/的確;一定;當然"],["surf","海浪;浪花/作衝浪運動"],["surface","面,表面,外觀,外表"],["surprise","驚奇,詫異/使吃驚,使感到意外"],["surprised","感到驚訝的"],["survive","倖存;從…中逃生"],["swallow","燕子/吞下,嚥下"],["swan","天鵝"],["sweater","毛線衣;(厚)運動衫"],["sweep","掃;清掃,打掃"],["sweet","甜的"],["swim","游,游泳"],["swimsuit","(女)游泳衣"],["swing","搖擺,擺動/鞦韆;搖擺"],["symbol","象徵,標誌"],["system","制度,體制;系統"],["table","桌子"],["Taichung","台中"],["tail","尾巴"],["Tainan","台南"],["Taiwan","台灣"],["Taiwanese","臺灣的,臺灣人的/台灣人;台語"],["take","拿,取;握,抱"],["talent","天才,天資"],["talk","說話談天/交談"],["talkative","多話的,健談的"],["tall","高的"],["tangerine","橘子"],["tank","櫃,罐,箱,槽;坦克"],["tape","帶子,膠帶/用帶子捆紮"],["target","目標/把…作為目標"],["task","任務"],["taste","味道,滋味/品嘗"],["taxi","計程車"],["tea","茶"],["teach","教導"],["teacher","老師"],["Teacher's Day","教師節"],["team","隊伍"],["teapot","茶壺"],["tear","眼淚/撕扯"],["teenager","青少年"],["telephone","電話/打電話給"],["television","電視"],["tell","告訴"],["temperature","溫度"],["temple","神殿,寺廟"],["ten","十"],["tennis","網球"],["tent","帳篷"],["term","學期/把…稱為"],["terrible","可怕的"],["terrific","非常好的"],["test","考試/試驗"],["textbook","教科書"],["than","比較/比"],["thank","感謝"],["Thanksgiving","感恩節"],["that","那;那個;那樣"],["the","這,那"],["theater","劇場;電影院"],["their","他們的"],["them","他們(受格)"],["themselves","他們自己"],["then","那時,當時/當時的"],["there","在那裡/那裡"],["therefore","因此;因而"],["these","這些/這些的"],["they","他們"],["thick","厚的;粗的"],["thief","小偷"],["thin","薄的;細的;瘦的"],["thing","事物"],["think","思考,認為"],["third","第三的/第三"],["thirsty","口渴的"],["thirteen","十三"],["thirty","三十"],["this","這個/這麼"],["those","那些"],["though","雖然;儘管/然而,還是"],["thought","思考,想法"],["thousand","千"],["three","三"],["throat","喉嚨"],["through","穿過;通過"],["throughout","遍及,遍佈"],["throw","投,擲,拋,扔"],["thumb","拇指"],["thunder","雷,雷聲/打雷"],["Thursday","星期四"],["thus","如此,這樣,以此方式"],["ticket","票,券;車票;入場券"],["tidy","整潔的,整齊的/使整潔,整理"],["tie","領帶"],["tie","繫,拴,捆,紮"],["tiger","虎,公虎"],["till","直到…為止"],["time","時間/安排…的時間"],["tiny","極小的;微小的"],["tip","頂端;尖端;小費;指點"],["tired","疲倦的"],["title","標題,題目;書名"],["to","向,往,到"],["toast","土司,烤麵包片/烤;烘"],["today","現今,在當代/今天"],["toe","腳趾;足尖"],["tofu","豆腐"],["together","一起;共同/情緒穩定的"],["toilet","廁所,洗手間,盥洗室"],["tomato","番茄"],["tomorrow","(在)明天"],["tongue","舌,舌頭"],["tonight","在今晚/今晚"],["too","太,過分;也"],["tool","工具,器具,用具"],["tooth","牙齒"],["toothache","牙痛"],["toothbrush","牙刷"],["top","頂部;山頂/最高的/給…加蓋"],["topic","主題,要旨"],["total","總計的,全體的/總數/總計,合計"],["touch","接觸,碰到/接觸,聯繫"],["tour","旅行,旅遊,遊覽/巡視"],["toward","向,朝"],["towel","毛巾,手巾;紙巾"],["tower","塔;塔樓;高樓"],["town","鎮;市鎮"],["toy","玩具,玩物"],["trace","跟蹤;追蹤/痕跡;遺跡"],["track","行蹤;軌道;足跡/跟蹤;追蹤"],["trade","貿易,交易,商業/做買賣"],["tradition","傳統;傳統思想"],["traditional","傳統的;慣例的"],["traffic","交通"],["train","列車,火車/訓練,培養"],["trap","設陷阱捕捉/陷阱,羅網"],["trash","廢物,垃圾/丟棄"],["travel","旅行,遊歷"],["treasure","金銀財寶,財富/珍愛,珍視"],["treat","對待;把…看作/請客"],["treatment","對待;待遇;治療"],["tree","樹;喬木"],["trial","試;試用;試驗;審判"],["triangle","三角(形)"],["trick","詭計;騙局;花招/哄騙"],["trip","旅行;航行;行程"],["trouble","煩惱;憂慮/使煩惱"],["trousers","褲子,長褲"],["truck","卡車,載貨汽車"],["true","真實的,確實的"],["trumpet","喇叭;小號"],["trust","信任,信賴"],["truth","實話;事實;實情"],["try","試圖;努力/嘗試"],["T-shirt","短袖圓領汗衫"],["tub","桶,木盆,浴缸"],["Tuesday","星期二"],["tummy","肚子,胃"],["tunnel","隧道,地道"],["turkey","火雞,火雞肉"],["turn","使轉動,使旋轉/轉動,旋轉"],["turtle","海龜,龜;甲魚"],["TV","電視"],["twelve","十二"],["twenty","二十"],["twice","兩次,兩回"],["two","二"],["type","類型,型式,樣式/打字"],["typhoon","颱風"],["ugly","醜的,難看的"],["umbrella","傘,雨傘"],["uncle","伯父;叔父;姑父;姨丈;舅父"],["under","在…下面/在下方"],["underline","在…的下面劃線"],["underpass","地下通道"],["understand","理解;懂"],["underwear","內衣"],["unhappy","不幸福的,不愉快的"],["uniform","制服;軍服/相同的,一致的"],["unique","唯一的,獨一無二的"],["unit","單位;單元"],["universe","宇宙;天地萬物"],["university","大學;綜合性大學"],["until","直到…時,到…為止"],["up","向上,往上/向…上/向上的"],["upon","在…之上,在…上面"],["upper","較高的;上面的/上舖"],["upstairs","在樓上;往樓上/樓上的/樓上"],["us","我們(受格)"],["USA","美利堅合眾國"],["use","用,使用"],["used","習慣於(be used to);二手的,舊的"],["useful","有用的;有益的"],["user","使用者,用戶"],["usual","通常的,平常的;慣常的"],["usually","通常地;慣常地"],["vacation","休假;假期/度假"],["Valentine's Day","情人節"],["valley","山谷;溪谷"],["value","重要性,益處;價值/估價,評價"],["VCR","卡式錄放影機"],["vegetable","蔬菜;青菜/蔬菜的"],["vendor","小販;叫賣者"],["very","非常,很/正是;恰好是"],["vest","背心;馬甲"],["victory","勝利;戰勝;成功"],["video","錄影;錄影節目"],["view","視力;視野;景色/觀看;查看"],["village","村莊,村"],["vinegar","醋"],["violin","小提琴"],["visit","參觀;拜訪;探望"],["visitor","訪問者;探病者"],["vocabulary","字彙;語彙"],["voice","聲音;嗓子"],["volleyball","排球;排球運動"],["volume","音量;體積;容積"],["vote","選舉,投票,表決"],["voter","選舉人;投票人"],["waist","腰,腰部"],["wait","等,等待"],["waiter","(男)侍者,服務生"],["waitress","女服務生"],["wake","醒來;醒著"],["walk","走;散步/步行;散步"],["walkman","隨身聽"],["wall","牆,壁;圍牆"],["wallet","皮夾子,錢包"],["want","要,想要"],["war","戰爭"],["warm","溫暖的,暖和的/變暖和"],["wash","洗,洗滌"],["waste","廢(棄)物;廢料/浪費;濫用"],["watch","錶/觀看;注視"],["water","水/給…澆水,灌溉"],["waterfall","瀑布"],["watermelon","西瓜"],["wave","波,波浪/揮手示意"],["way","路,通路;方法"],["we","我們"],["weak","弱的,虛弱的;衰弱的"],["weapon","武器,兵器;兇器"],["wear","穿著;戴著/衣服,服裝"],["weather","天氣"],["wedding","結婚典禮"],["Wednesday","星期三"],["week","週,一星期"],["weekday","平日;工作日"],["weekend","週末"],["weekly","每週的/每週/週刊"],["weight","重,重量;體重"],["welcome","歡迎/受歡迎的/歡迎,款待"],["well","很好地;滿意地/健康的,安好的"],["west","西;西方/向西方/西方的"],["western","西的;西方的/美國西部片"],["wet","濕的,潮濕的/把…淋濕,弄濕"],["whale","鯨"],["what","什麼;多麼"],["whatever","任何…的事物/任何…的"],["wheel","輪子,車輪"],["when","當…時/什麼時候,何時"],["where","在哪裡;往哪裡/在…處"],["whether","是否"],["which","哪一個,哪一些"],["while","當…的時候/一會兒,一段時間"],["white","白色的/白色"],["who","誰,什麼人"],["whole","全部的,所有的/全部,全體"],["whom","誰,什麼人(受格)"],["whose","誰的"],["why","為什麼"],["wide","寬闊的;寬鬆的"],["widen","放寬;加寬;擴大"],["width","寬度;闊度;寬闊"],["wife","妻子,太太,夫人"],["wild","野的;野生的/荒野,荒地"],["will","將"],["willing","願意的,樂意的"],["win","在…中獲勝/獲勝,成功,贏"],["wind","風"],["window","窗,窗戶;櫥窗"],["windy","刮風的;多風的;風大的"],["wine","葡萄酒;水果酒;酒"],["wing","翅膀"],["winner","獲勝者,優勝者"],["winter","冬,冬季;冷天"],["wise","有智慧的;聰明的"],["wish","但願/希望,願望"],["with","與…一起,偕同,和…"],["within","在…範圍內/在裡面;在內部"],["without","無,沒有,不"],["wok","鐵鍋(中國炒菜鍋);鑊"],["wolf","狼"],["woman","成年女子,婦女,女人"],["wonder","納悶;想知道/驚奇;驚歎"],["wonderful","極好的;精彩的"],["wood","木頭;木材;木柴"],["wooden","木製的;木的"],["word","詞,單字"],["work","工作;勞動/工作,幹活"],["worker","工人,勞工,勞動者"],["world","世界;地球;宇宙"],["worry","使擔心,使發愁/煩惱;焦慮;擔心"],["worth","價值"],["would","(will的過去式)將"],["wound","創傷,傷;傷口/使受傷;傷害"],["wrist","腕;腕關節"],["write","寫下,書寫"],["writer","作者;作家;記者"],["wrong","錯誤的,不對的/錯誤地/錯誤"],["yard","碼;院子;天井;庭院"],["yeah","是"],["year","年,一年"],["yearly","每年的,一年一次的"],["yellow","黃色的;黃色"],["yes","是,是的"],["yesterday","昨天"],["yet","(否定句)還(沒)/可是,卻,然而"],["you","你;你們"],["young","年輕的/青年們"],["your","你的;你們的"],["yours","你的(東西);你們的(東西)"],["yourself","你自己"],["youth","青春時代,青少年時期"],["yummy","好吃的;美味的"],["zebra","斑馬"],["zero","零;零號/沒有的,全無的"],["zoo","動物園"],["chopsticks","筷子"],["French fries","炸薯條"],["hot dog","熱狗"],["ice cream","冰淇淋"],["hippo","河馬"],["classroom","教室"],["elementary school","小學"],["junior high school","國中"],["senior high school","高中"],["sentence","句子"],["workbook","作業本"],["cowboy","牛仔"],["housewife","家庭主婦"],["shopkeeper","店主"],["a few","一些"],["a little","一些"],["a lot","許多"],["eighth","第八"],["eleventh","第十一(的)"],["fifteenth","第十五(的)"],["fifth","第五(的)"],["fourteenth","第十四(的)"],["fourth","第四(的)"],["nineteenth","第十九"],["ninth","第九"],["seventeenth","第十七(的)"],["seventh","第七(的)"],["sixteenth","第十六(的)"],["sixth","第六(的)"],["tenth","第十(的)"],["thirteenth","第十三"],["twelfth","第十二(的)"],["twentieth","第二十(的)"],["glasses","眼鏡"],["shorts","短褲"],["dining room","飯廳"],["living room","客廳"],["bookstore","書店"],["department store","百貨公司"],["market","市場"],["post office","郵局"],["bike","腳踏車"],["snowman","雪人"],["dodge ball","躲避球"],["rollerskate","溜冰"],["hard-working","努力工作的"],["interesting","有趣的"],["lantern","燈籠"],["ROC","中華民國"],["sacred","神聖的"],["cell phone","手機"],["recorder","錄音機"],["mom","媽媽"],["a lot of","很多"],["next to","在…旁邊"],["was","是（am/is 的過去式）"],["were","是（are 的過去式）"],["lollipop","棒棒糖"],["-sounding","聽起來……的"],["have a sweet tooth","愛吃甜食"],["belong to","屬於"],["grown-up","大人；成年人"],["deal with","處理"],["school fair","園遊會"],["fulfill","執行；實踐"],["pop","爆開"],["superglue","三秒膠"],["jump rope","跳繩"],["come to think of it","這樣一想"]], NEEG = 2197;
+const wd = id => WORDS[id] || ['（字 ' + id + '）', ''];
+const PACK_ABC = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
+const packEncode = ids => 'WP' + ids.slice().sort((x, y) => x - y).map(i => PACK_ABC[i >> 6] + PACK_ABC[i & 63]).join('');
+
 /* ---------- 名單（只存在這台瀏覽器） ---------- */
 let roster = store.get('wqt_roster', []); if (!Array.isArray(roster)) roster = [];
 roster = roster.filter(s => s && normCode(s.code)).map(s => ({ code: normCode(s.code), name: String(s.name || '').slice(0, 30), seat: String(s.seat || '').slice(0, 6), cls: String(s.cls || '').slice(0, 20) }));
 const saveRoster = () => store.set('wqt_roster', roster);
 let cache = store.get('wqt_cache', {}); if (!cache || typeof cache !== 'object') cache = {};
 const saveCache = () => { const keep = {}; roster.forEach(s => { if (cache[s.code]) keep[s.code] = cache[s.code]; }); cache = keep; store.set('wqt_cache', cache); };
-let view = Object.assign({ cls: '', sort: 'seat' }, store.get('wqt_view', {}));
+let view = Object.assign({ cls: '', sort: 'seat', page: 'cards' }, store.get('wqt_view', {})); if (!['cards', 'ana'].includes(view.page)) view.page = 'cards';
+let stuCode = null;
 const saveView = () => store.set('wqt_view', view);
 let meta = Object.assign({ exported: 0 }, store.get('wqt_meta', {}));
 const saveMeta = () => store.set('wqt_meta', meta);
@@ -198,16 +277,19 @@ function summarize(g){
   const w = d.w && typeof d.w === 'object' ? d.w : {}, s = d.s && typeof d.s === 'object' ? d.s : {};
   const learned = Object.values(w).filter(v => num(v) >= 3).length;
   const tiers = [0, 0, 0, 0]; let lastDay = -1;
-  const tr = WS_TYPES.map(() => 0), tw = WS_TYPES.map(() => 0);
-  Object.values(s).forEach(a => {
+  const tr = WS_TYPES.map(() => 0), tw = WS_TYPES.map(() => 0), hard = [];
+  Object.entries(s).forEach(([id, a]) => {
     if (!Array.isArray(a) || a.length !== 17) return;
     const t = num(a[0]); if (t >= 1 && t <= 3) tiers[t]++;
     lastDay = Math.max(lastDay, num(a[2]), num(a[3]));
-    WS_TYPES.forEach((_, i) => { tr[i] += num(a[5 + i]); tw[i] += num(a[11 + i]); });
+    let r = 0, w = 0;
+    WS_TYPES.forEach((_, i) => { tr[i] += num(a[5 + i]); tw[i] += num(a[11 + i]); r += num(a[5 + i]); w += num(a[11 + i]); });
+    if (w > 0 && /^\d+$/.test(id) && +id < WORDS.length) hard.push([+id, r, w, num(a[4]) ? 1 : 0]);
   });
+  hard.sort((x, y) => (x[3] - y[3]) || (y[2] - x[2]) || (x[1] - y[1]));
   const now = Date.now(), wk = log.filter(x => now - x.t < 7 * 864e5);
   const sum = (a, k) => a.reduce((n, x) => n + num(x[k]), 0);
-  const wq = sum(wk, 'q') + sum(wk, 'bq'), wkk = sum(wk, 'k') + sum(wk, 'bk');
+  const wq = sum(wk, 'q') + sum(wk, 'bq'), wkk = wk.reduce((n, x) => n + Math.min(num(x.k), num(x.q)) + Math.min(num(x.bk), num(x.bq)), 0);
   const allR = tr.reduce((a, b) => a + b, 0), allW = tw.reduce((a, b) => a + b, 0);
   let last = log.length ? Math.max(...log.map(x => x.t)) : 0;
   if (lastDay >= 0) last = Math.max(last, dayToMs(lastDay));
@@ -219,7 +301,10 @@ function summarize(g){
     learned, tiers, wrong: Array.isArray(d.e) ? d.e.length : 0, last, updated: g.updated_at || '',
     hasLog: log.length > 0, wkRuns: wk.length, wkQ: wq, wkAcc: wq ? Math.round(wkk / wq * 100) : null, wkMin: Math.round(sum(wk, 'm')),
     allAcc: allR + allW ? Math.round(allR / (allR + allW) * 100) : null, allN: allR + allW,
-    weak: weak && weak.r < 0.75 ? { name: TYPE_NAME[weak.t], pct: Math.round(weak.r * 100) } : null
+    weak: weak && weak.r < 0.75 ? { name: TYPE_NAME[weak.t], pct: Math.round(weak.r * 100) } : null,
+    tr, tw, hard: hard.slice(0, 300),
+    wrongIds: Array.isArray(d.e) ? d.e.filter(id => Number.isInteger(id) && id >= 0 && id < WORDS.length).slice(-400) : [],
+    log: log.slice().sort((x, y) => x.t - y.t).slice(-30).map(x => ({ t: x.t, m: num(x.m), q: num(x.q), k: Math.min(num(x.k), num(x.q)), bq: num(x.bq), bk: Math.min(num(x.bk), num(x.bq)), n: num(x.n), cl: x.cl ? 1 : 0, r: String(x.r || '').slice(0, 80), ty: String(x.ty || '').slice(0, 60), c: String(x.c || '').slice(0, 16) }))
   };
 }
 const daysAgo = t => { const a = new Date(); a.setHours(0, 0, 0, 0); const b = new Date(t); b.setHours(0, 0, 0, 0); return Math.round((a - b) / 864e5); };
@@ -252,10 +337,24 @@ function sorted(list){
   return list.slice().sort((a, b) => by[view.sort](a, b) || by.seat(a, b));
 }
 function render(){
+  document.querySelectorAll('.ptab').forEach(b => b.classList.toggle('on', !stuCode && b.dataset.p === view.page));
+  $('pgCards').classList.toggle('hidden', !!stuCode || view.page !== 'cards');
+  $('pgAna').classList.toggle('hidden', !!stuCode || view.page !== 'ana');
+  $('pgStu').classList.toggle('hidden', !stuCode);
+  $('filterBar').classList.toggle('hidden', !!stuCode);
+  if (stuCode) { if (roster.some(s => s.code === stuCode)) renderStudent(stuCode); else { stuCode = null; render(); } return; }
+  if (view.page === 'ana') { renderFilters(); renderAnalysis(); return; }
+  renderCards();
+}
+function renderFilters(){
   const cl = classes(); if (view.cls && !cl.includes(view.cls)) view.cls = '';
   $('clsChips').innerHTML = cl.length ? ['<button class="chip' + (!view.cls ? ' on' : '') + '" data-cls="">全部<small>' + roster.length + '</small></button>']
     .concat(cl.map(c => '<button class="chip' + (view.cls === c ? ' on' : '') + '" data-cls="' + esc(c) + '">' + esc(c) + '<small>' + roster.filter(s => s.cls === c).length + '</small></button>')).join('') : '';
   $('sortSel').value = view.sort;
+  $('sortSel').parentNode.classList.toggle('hidden', view.page !== 'cards');
+}
+function renderCards(){
+  renderFilters();
   const list = shown();
   if (!roster.length) {
     $('stats').innerHTML = '';
@@ -280,7 +379,7 @@ function render(){
 }
 function cardHTML(s){
   const c = cache[s.code], st = status(c), m = c && c.sum, ok = m && !m.missing && !m.empty;
-  let h = '<div class="card' + (st.o >= 3 ? ' st-none' : '') + '" data-code="' + esc(s.code) + '">' +
+  let h = '<div class="card click' + (st.o >= 3 ? ' st-none' : '') + '" data-code="' + esc(s.code) + '" tabindex="0" role="button" aria-label="' + esc((s.name || s.code) + ' 的個人報告') + '">' +
     '<div class="ch"><div><span class="nm">' + (s.seat ? '<span class="seat">' + esc(s.seat) + '</span>' : '') + esc(s.name || '（未填姓名）') + '</span>' + (s.cls ? '<span class="cls">' + esc(s.cls) + '</span>' : '') + '</div>' +
     '<button class="edit" data-edit="' + esc(s.code) + '" aria-label="編輯 ' + esc(s.name) + '">✏️ 編輯</button></div>' +
     '<span class="pill ' + st.k + '">' + st.t + '</span>';
@@ -293,7 +392,7 @@ function cardHTML(s){
   } else if (m && m.empty) h += '<div class="note">代碼建立了，但還沒玩過。提醒他用新網址開遊戲、輸入代碼。</div>';
   else if (m && m.missing) h += '<div class="note">可能抄錯代碼。按「✏️ 編輯」改正。</div>';
   else if (c && c.err) h += '<div class="note">' + esc(c.err) + '</div>';
-  h += '<div class="foot"><span>代碼 <span class="code en">' + esc(s.code) + '</span></span><span>最後玩：' + (ok ? whenTxt(m.last) : '—') + '</span></div></div>';
+  h += '<div class="foot"><span>代碼 <span class="code en">' + esc(s.code) + '</span></span>' + '<span>最後玩：' + (ok ? whenTxt(m.last) : '—') + (ok ? '　<span class="more">報告 ›</span>' : '') + '</span></div></div>';
   return h;
 }
 const say = (t, ok) => { $('msg').innerHTML = t ? '<span class="' + (ok ? 'ok' : 'no') + '">' + t + '</span>' : ''; };
@@ -413,9 +512,14 @@ $('bPrint').onclick = () => {
 };
 
 /* 編輯／刪除 */
+$('grid').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')) { e.preventDefault(); openStudent(e.target.dataset.code); } });
 $('grid').addEventListener('click', e => {
-  const b = e.target.closest('[data-edit]'); if (!b) return;
-  const s = roster.find(x => x.code === b.dataset.edit); if (!s) return;
+  const b = e.target.closest('[data-edit]');
+  if (!b) { const c = e.target.closest('.card[data-code]'); if (c) openStudent(c.dataset.code); return; }
+  editStudent(b.dataset.edit);
+});
+function editStudent(code0){
+  const s = roster.find(x => x.code === code0); if (!s) return;
   openDlg('✏️ 編輯學生', '<div class="row2"><label class="fld"><span>姓名</span><input type="text" id="eName" maxlength="30" value="' + esc(s.name) + '"></label>' +
     '<label class="fld"><span>雲端代碼</span><input type="text" id="eCode" class="en" maxlength="12" value="' + esc(s.code) + '"></label></div>' +
     '<div class="row2"><label class="fld"><span>班級</span><input type="text" id="eCls" list="clsDL" maxlength="20" value="' + esc(s.cls) + '"></label>' +
@@ -423,16 +527,16 @@ $('grid').addEventListener('click', e => {
     '<p class="note">從名單移除只會刪掉這台電腦上的姓名對照，學生雲端上的遊戲進度不會被刪。</p><div id="dlgMsg" role="status"></div>',
     '<button class="btn sec" id="eDel">從名單移除</button><span class="spacer"></span><button class="btn sec" id="eCancel">取消</button><button class="btn" id="eSave">儲存</button>', () => render());
   $('eCancel').onclick = closeDlg;
-  $('eDel').onclick = e2 => twice(e2.target, '再按一次確定移除', () => { roster = roster.filter(x => x !== s); saveRoster(); saveCache(); closeDlg(); say('已從名單移除 ' + esc(s.name) + '。', true); });
+  $('eDel').onclick = e2 => twice(e2.target, '再按一次確定移除', () => { roster = roster.filter(x => x !== s); saveRoster(); saveCache(); if (stuCode === s.code) stuCode = null; closeDlg(); say('已從名單移除 ' + esc(s.name) + '。', true); });
   $('eSave').onclick = () => {
     const code = normCode($('eCode').value), name = $('eName').value.trim();
     if (!code) { dlgMsg('代碼格式不對，例：BEAR-4827。'); return; }
     if (!name) { dlgMsg('請填姓名。'); return; }
     if (code !== s.code && roster.some(x => x.code === code)) { dlgMsg('這個代碼已經在名單上了。'); return; }
-    const changed = code !== s.code; s.code = code; s.name = name; s.cls = $('eCls').value.trim().slice(0, 20); s.seat = $('eSeat').value.trim().slice(0, 6); saveRoster();
-    closeDlg(); if (changed) refresh([code]);
+    const old = s.code, changed = code !== s.code; s.code = code; if (stuCode === old) stuCode = code; s.name = name; s.cls = $('eCls').value.trim().slice(0, 20); s.seat = $('eSeat').value.trim().slice(0, 6); saveRoster();
+    closeDlg(); if (changed) refresh([code]); else render();
   };
-});
+}
 
 /* 名單匯出／匯入（CSV：班級,座號,姓名,代碼） */
 const csvCell = v => { v = String(v || ''); if (/^[=+\-@]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
@@ -482,6 +586,175 @@ $('bRoster').onclick = () => {
   };
 };
 
+/* =========================================================
+   個人報告
+   ========================================================= */
+const typeAcc = (m, i) => { const n = m.tr[i] + m.tw[i]; return n >= 5 ? Math.round(m.tr[i] / n * 100) : null; };
+const dataOf = code => { const c = cache[code], m = c && c.sum; return m && !m.missing && !m.empty && m.tr ? m : null; };
+/* 各題型的平均答對率：每人先算自己的答對率再平均，答不到 5 題的不算 */
+function classAvg(list){
+  return WS_TYPES.map((_, i) => { const v = list.map(s => dataOf(s.code)).filter(Boolean).map(m => typeAcc(m, i)).filter(x => x !== null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; });
+}
+const TIPS = {
+  c2e: '題型只勾「中選英」玩 1～2 場：看到中文先自己想英文，再看選項。',
+  e2c: '題型只勾「英選中」玩 1～2 場：看到英文先唸出來、想意思，再看選項。',
+  listen: '開「單字發音」，題型只勾「聽音選字」：聽完跟著唸一次再選。',
+  cloze: '多練「文意字彙」：先讀整句，找出提示字再選。',
+  spell: '題型加勾「拼字」，或在林邊小徑玩字母雨、字母重組練拼字。',
+  mini: '小遊戲常錯：先到「📘 單字收集冊」複習，再挑戰林邊小徑。'
+};
+function advise(m){
+  const good = [], work = [], todo = [], acc = m.wkAcc !== null ? m.wkAcc : m.allAcc, idle = m.last ? daysAgo(m.last) : 99, tag = m.wkAcc !== null ? '近 7 天' : '累計';
+  if (m.hasLog && m.wkRuns >= 3) good.push('近 7 天玩了 ' + m.wkRuns + ' 場（' + m.wkMin + ' 分鐘），練習很規律。');
+  else if (m.hasLog && m.wkRuns) work.push('近 7 天只玩 ' + m.wkRuns + ' 場，練習次數偏少。');
+  else if (idle >= 7) work.push(idle >= 99 ? '很久沒有玩。' : idle + ' 天沒有玩。');
+  if (acc !== null && acc >= 85) good.push(tag + '答對率 ' + acc + '%，表現穩定。');
+  else if (acc !== null && acc < 60) work.push(tag + '答對率 ' + acc + '%，偏低。');
+  const ta = WS_TYPES.map((t, i) => ({ t, a: (m.tr[i] + m.tw[i]) >= 10 ? Math.round(m.tr[i] / (m.tr[i] + m.tw[i]) * 100) : null })).filter(x => x.a !== null);
+  const best = ta.filter(x => x.a >= 85).sort((x, y) => y.a - x.a)[0], weak = ta.filter(x => x.a < 70).sort((x, y) => x.a - y.a);
+  if (best) good.push('「' + TYPE_NAME[best.t] + '」答對 ' + best.a + '%，是強項。');
+  weak.slice(0, 2).forEach(x => work.push('「' + TYPE_NAME[x.t] + '」答對只有 ' + x.a + '%。'));
+  if (m.tiers[2] + m.tiers[3] >= 5) good.push('已經有 ' + (m.tiers[2] + m.tiers[3]) + ' 張銀卡、金卡，隔幾天還記得的字變多了。');
+  else if (m.tiers[1] >= 10 && !m.tiers[2]) work.push('有 ' + m.tiers[1] + ' 張銅卡還沒升級（要隔 3 天以上再答對才會升銀卡）。');
+  if (m.wrong >= 10) work.push('錯題本累積了 ' + m.wrong + ' 個字。');
+  if (m.learned >= 50) good.push('已經學會 ' + m.learned + ' 個字。');
+  if (idle >= 7 || (m.hasLog && m.wkRuns < 3)) todo.push('每週至少玩 3 場（午休一場約 15 分鐘）。');
+  if (weak.length) todo.push(TIPS[weak[0].t]);
+  if (m.wrong >= 5) todo.push('設定頁按「📕 改練錯題本」玩一場；遇到 👻 錯題幽靈就打倒它，錯字會被淨化。');
+  if (m.tiers[1] >= 10 && m.tiers[2] + m.tiers[3] < m.tiers[1] / 2) todo.push('同一個範圍隔 3 天以上再玩一次，讓銅卡升成銀卡。');
+  if (acc !== null && acc >= 85 && !weak.length) todo.push('可以挑戰更大的單字範圍，或加勾「拼字」題型。');
+  if (!todo.length) todo.push('維持現在的練習節奏。');
+  return { good, work, todo: todo.slice(0, 3) };
+}
+function openStudent(code){ stuCode = code; window.scrollTo(0, 0); render(); }
+function closeStudent(){ stuCode = null; render(); }
+function renderStudent(code){
+  const s = roster.find(x => x.code === code), c = cache[code], m = c && c.sum, st = status(c);
+  const list = sorted(shown().some(x => x.code === code) ? shown() : roster), i = list.findIndex(x => x.code === code);
+  const prev = list[i - 1], next = list[i + 1];
+  let h = '<div class="rtop"><button class="btn sec" id="sBack">‹ 回全班</button><div><h2>' + (s.seat ? '<span style="color:var(--sub);font-weight:500">' + esc(s.seat) + '</span> ' : '') + esc(s.name || '（未填姓名）') + '</h2>' +
+    '<div class="sub">' + (s.cls ? esc(s.cls) + '・' : '') + '代碼 <span class="code en">' + esc(s.code) + '</span>　<span class="pill ' + st.k + '">' + st.t + '</span></div></div>' +
+    '<div class="nav">' + (prev ? '<button class="btn sec sm" data-go="' + esc(prev.code) + '">‹ ' + esc(prev.name || prev.code) + '</button>' : '') + (next ? '<button class="btn sec sm" data-go="' + esc(next.code) + '">' + esc(next.name || next.code) + ' ›</button>' : '') +
+    '<button class="btn sec sm" id="sEdit">✏️ 編輯</button></div></div>';
+  if (!dataOf(code)) {
+    h += '<div class="empty"><p><b>' + (m && m.missing ? '雲端找不到這個代碼' : m && m.empty ? '這個代碼還沒玩過' : '還沒有資料') + '</b></p><p>' + (m && m.missing ? '可能抄錯了，按「✏️ 編輯」改正代碼。' : m && m.empty ? '提醒他用新網址開遊戲，在「💾 存檔代碼」輸入代碼後玩一場。' : '按上面的「🔄 更新全部」讀取進度。') + '</p></div>';
+    $('pgStu').innerHTML = h; bindStudent(); return;
+  }
+  const same = roster.filter(x => s.cls ? x.cls === s.cls : true), avg = classAvg(same), acc = m.wkAcc !== null ? m.wkAcc : m.allAcc;
+  h += '<div class="stats">' + [
+    ['近 7 天', m.hasLog ? m.wkRuns + '<small> 場・' + m.wkMin + ' 分鐘</small>' : '<small>更新後才有紀錄</small>'],
+    [m.wkAcc !== null ? '近 7 天答對率' : '累計答對率', acc === null ? '—' : acc + '<small>%</small>'],
+    ['學會', m.learned + '<small> 字</small>'],
+    ['單字卡', '<span class="tight"><small>🥇</small>' + m.tiers[3] + ' <small>🥈</small>' + m.tiers[2] + ' <small>🥉</small>' + m.tiers[1] + '</span>'],
+    ['冒險／通關', m.runs + '<small> 次・通關 ' + m.clears + '</small>'],
+    ['最後玩', whenTxt(m.last)]
+  ].map(([k, v]) => '<div class="stat"><div class="k">' + k + '</div><div class="v">' + v + '</div></div>').join('') + '</div>';
+  const ad = advise(m);
+  h += '<div class="pbox"><h3>🩺 診斷與建議</h3><div class="adv"><div class="g"><h4>👍 做得好的地方</h4>' + (ad.good.length ? '<ul>' + ad.good.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '<p class="note">資料還不夠多。</p>') + '</div>' +
+    '<div class="w"><h4>⚠️ 可以再加強的地方</h4>' + (ad.work.length ? '<ul>' + ad.work.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '<p class="note">目前沒有明顯的弱點。</p>') + '</div></div>' +
+    '<div class="todo"><h4>🎯 接下來這樣練</h4><ol>' + ad.todo.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol></div></div>';
+  h += '<div class="pbox"><h3>🎯 各題型答對率 <small class="legend"><em></em>黑線＝' + (s.cls ? esc(s.cls) : '全部學生') + '平均</small></h3>' + WS_TYPES.map((t, i) => {
+    const n = m.tr[i] + m.tw[i], a = typeAcc(m, i), av = avg[i];
+    return '<div class="tbar"><span class="nm">' + TYPE_NAME[t] + '</span><span class="mt">' + (a !== null ? '<i style="width:' + a + '%;background:' + accColor(a) + '"></i>' : '') + (av !== null ? '<em style="left:calc(' + av + '% - 1px)" title="平均 ' + av + '%"></em>' : '') + '</span><b>' + (a === null ? '—' : a + '%') + '</b>' +
+      '<span class="n">' + (n ? '答對 ' + m.tr[i] + '／共 ' + n + ' 題' + (n < 5 ? '（題數太少，不計）' : '') : '還沒做過這種題') + (av !== null ? '・平均 ' + av + '%' : '') + '</span></div>';
+  }).join('') + '</div>';
+  const lg = m.log || [];
+  h += '<div class="pbox"><h3>🗓️ 最近 ' + lg.length + ' 場紀錄 <small>長條＝主線答對率，★＝通關</small></h3>';
+  if (!lg.length) h += '<p class="note">還沒有逐場紀錄。學生更新遊戲之後玩的場次才會記錄（重新打開遊戲網址就會是新版）。</p>';
+  else {
+    h += '<div class="chart" aria-hidden="true">' + lg.map(x => { const a = x.q ? Math.round(x.k / x.q * 100) : null; return '<span class="b' + (x.cl ? ' cl' : '') + '" style="height:' + Math.max(3, a || 0) + '%;background:' + accColor(a) + '" title="' + stampTxt(x.t) + '　' + (a === null ? '—' : a + '%') + '"></span>'; }).join('') + '</div>';
+    h += '<div class="scrollx"><table class="tbl" style="margin-top:10px;min-width:620px"><tr><th>日期</th><th class="r">分鐘</th><th class="r">答題</th><th class="r">答對率</th><th>走到</th><th>範圍</th></tr>' +
+      lg.slice().reverse().map(x => { const a = x.q ? Math.round(x.k / x.q * 100) : null; return '<tr><td>' + stampTxt(x.t) + '</td><td class="r">' + Math.round(x.m) + '</td><td class="r">' + x.q + (x.bq ? '<br><small class="note">秘境 ' + x.bq + '</small>' : '') + '</td><td class="r" style="color:' + (a === null ? 'inherit' : accColor(a)) + ';font-weight:700">' + (a === null ? '—' : a + '%') + '</td><td>' + (x.cl ? '★ 通關' : '第 ' + x.n + ' 關') + '</td><td>' + esc(x.r) + (x.c ? '<br><small class="note">挑戰碼 ' + esc(x.c) + '</small>' : '') + '</td></tr>'; }).join('') + '</table></div>';
+  }
+  h += '</div>';
+  const hd = (m.hard || []).slice(0, 15);
+  h += '<div class="pbox"><h3>❌ 最常答錯的字 <small>還沒答對回來的排前面</small></h3>' + (hd.length ? '<div class="scrollx"><table class="tbl" style="min-width:480px"><tr><th>單字</th><th>中文</th><th class="r">答對</th><th class="r">答錯</th><th>最後一次</th></tr>' +
+    hd.map(([id, r, w, ok]) => '<tr><td class="en"><b>' + esc(wd(id)[0]) + '</b></td><td>' + esc(wd(id)[1]) + '</td><td class="r">' + r + '</td><td class="r">' + w + '</td><td>' + (ok ? '<span class="ok1">✔ 答對了</span>' : '<span class="no1">✘ 還沒答對</span>') + '</td></tr>').join('') + '</table></div>' : '<p class="note">沒有答錯過的字。</p>') + '</div>';
+  const wi = (m.wrongIds || []).slice().reverse();
+  h += '<div class="pbox"><h3>📕 錯題本 <small>' + wi.length + ' 字（新的在前）</small></h3>' + (wi.length ? '<div class="wchips">' + wi.slice(0, 120).map(id => '<span class="wchip"><b class="en">' + esc(wd(id)[0]) + '</b>' + esc(wd(id)[1]) + '</span>').join('') + (wi.length > 120 ? '<span class="note">…還有 ' + (wi.length - 120) + ' 字</span>' : '') + '</div>' : '<p class="note">錯題本是空的。</p>') + '</div>';
+  h += '<p class="note">資料讀取於 ' + (c.at ? stampTxt(c.at) : '—') + '。</p>';
+  $('pgStu').innerHTML = h; bindStudent();
+}
+function bindStudent(){
+  $('sBack').onclick = closeStudent;
+  $('sEdit').onclick = () => editStudent(stuCode);
+  $('pgStu').querySelectorAll('[data-go]').forEach(b => b.onclick = () => openStudent(b.dataset.go));
+}
+
+/* =========================================================
+   全班分析：學生×題型熱力表、補救分組、全班最常錯的字（可做成清單代碼）
+   ========================================================= */
+let anaTop = 20;
+const heatCls = a => a === null ? 'h-na' : a >= 80 ? 'h-hi' : a >= 60 ? 'h-mid' : 'h-lo';
+function commonWrong(list){
+  const M = new Map();
+  list.forEach(s => { const m = dataOf(s.code); if (!m) return; (m.hard || []).forEach(([id, r, w, ok]) => {
+    let o = M.get(id); if (!o) M.set(id, o = { id, still: [], ever: 0, w: 0 });
+    o.ever++; o.w += w; if (!ok) o.still.push(s.name || s.code);
+  }); });
+  return [...M.values()].sort((x, y) => (y.still.length - x.still.length) || (y.ever - x.ever) || (y.w - x.w));
+}
+function groups(list){
+  const teach = [], self = [], remind = [];
+  list.forEach(s => {
+    const st = status(cache[s.code]), m = dataOf(s.code);
+    if (!m) { remind.push({ s, why: st.t }); return; }
+    const acc = m.wkAcc !== null ? m.wkAcc : m.allAcc, idle = m.last ? daysAgo(m.last) : 99, ad = advise(m);
+    if (acc !== null && acc < 65) teach.push({ s, why: (m.wkAcc !== null ? '近 7 天' : '累計') + '答對率 ' + acc + '%' + (m.weak ? '・弱：' + m.weak.name : ''), todo: ad.todo[0] });
+    else if (idle >= 7) remind.push({ s, why: idle + ' 天沒玩' + (acc !== null ? '・答對率 ' + acc + '%' : '') });
+    else self.push({ s, why: (acc === null ? '' : '答對率 ' + acc + '%・') + (m.hasLog ? '近 7 天 ' + m.wkRuns + ' 場' : '有在玩'), todo: ad.todo[0] });
+  });
+  return { teach, self, remind };
+}
+function renderAnalysis(){
+  const list = shown().slice().sort((a, b) => a.cls.localeCompare(b.cls, 'zh-Hant') || seatKey(a) - seatKey(b) || a.name.localeCompare(b.name, 'zh-Hant')), withData = list.filter(s => dataOf(s.code));
+  const scope = view.cls ? esc(view.cls) : '全部學生';
+  if (!roster.length) { $('pgAna').innerHTML = '<div class="empty"><p><b>還沒有學生名單</b></p><p>先到「👥 學生卡片」加入學生或發代碼。</p></div>'; return; }
+  if (!withData.length) { $('pgAna').innerHTML = '<div class="empty"><p><b>' + scope + '還沒有遊戲資料</b></p><p>學生玩過、而且按過「🔄 更新全部」之後，這裡才會有分析。</p></div>'; return; }
+  let h = '';
+  const avg = classAvg(withData), accOf = m => m.allN >= 5 ? m.allAcc : null;
+  const avgAll = (() => { const v = withData.map(s => accOf(dataOf(s.code))).filter(x => x !== null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; })();
+  h += '<div class="pbox"><h3>🌡️ 學生 × 題型答對率 <small>' + scope + '・答不到 5 題顯示「—」・點姓名看個人報告</small></h3><div class="scrollx"><table class="heat"><tr><th class="l">學生</th>' + WS_TYPES.map(t => '<th>' + TYPE_NAME[t] + '</th>').join('') + '<th>累計整體</th><th>近 7 天</th></tr>' +
+    '<tr class="avg"><td class="l" style="cursor:default;color:var(--ink)">平均</td>' + avg.map(a => '<td>' + (a === null ? '—' : a + '%') + '</td>').join('') + '<td>' + (avgAll === null ? '—' : avgAll + '%') + '</td><td></td></tr>' +
+    list.map(s => { const m = dataOf(s.code), nm = '<td class="l" data-open="' + esc(s.code) + '">' + esc((s.seat ? s.seat + ' ' : '') + (s.name || s.code)) + '</td>';
+      if (!m) return '<tr>' + nm + '<td colspan="8" class="h-na">' + esc(status(cache[s.code]).t) + '</td></tr>';
+      const a = accOf(m);
+      return '<tr>' + nm + WS_TYPES.map((t, i) => { const v = typeAcc(m, i); return '<td class="' + heatCls(v) + '" title="答對 ' + m.tr[i] + '／共 ' + (m.tr[i] + m.tw[i]) + ' 題">' + (v === null ? '—' : v) + '</td>'; }).join('') +
+        '<td class="' + heatCls(a) + '">' + (a === null ? '—' : a) + '</td><td class="h-na" style="color:var(--ink);white-space:nowrap">' + (m.hasLog ? m.wkRuns + ' 場' + (m.wkAcc !== null ? '・' + m.wkAcc + '%' : '') : '—') + '</td></tr>'; }).join('') +
+    '</table></div><p class="legend" style="margin:8px 0 0"><span class="wchip h-hi">80% 以上</span> <span class="wchip h-mid">60–79%</span> <span class="wchip h-lo">低於 60%</span>　各題型和「累計整體」都是從開始玩到現在的累計；「近 7 天」是場數和這幾場的答對率（含秘境）。</p></div>';
+  const G = groups(list), li = (x, tip) => '<li><b>' + esc((x.s.seat ? x.s.seat + ' ' : '') + (x.s.name || x.s.code)) + '</b>　' + esc(x.why) + (tip && x.todo ? '<small>→ ' + esc(x.todo) + '</small>' : '') + '</li>';
+  h += '<div class="pbox"><h3>🧭 補救分組建議 <small>' + scope + '</small></h3><div class="grp">' +
+    '<div class="g-teach"><h4>🧑‍🏫 老師帶組（' + G.teach.length + ' 人）</h4><div class="gt">答對率低於 65%。建議老師帶著玩：用下面「全班最常錯的字」做成清單代碼，一起玩一場，邊玩邊唸、說明容易混淆的字。</div>' + (G.teach.length ? '<ul>' + G.teach.map(x => li(x, true)).join('') + '</ul>' : '<p class="note">沒有。</p>') + '</div>' +
+    '<div class="g-self"><h4>🎮 自主練習組（' + G.self.length + ' 人）</h4><div class="gt">照每個人的建議自己調設定玩。</div>' + (G.self.length ? '<ul>' + G.self.map(x => li(x, true)).join('') + '</ul>' : '<p class="note">沒有。</p>') + '</div>' +
+    '<div class="g-remind"><h4>⏰ 需要提醒（' + G.remind.length + ' 人）</h4><div class="gt">還沒開始玩、7 天以上沒玩，或代碼有問題。提醒他用新網址、輸入代碼，每週至少玩 3 場。</div>' + (G.remind.length ? '<ul>' + G.remind.map(x => li(x)).join('') + '</ul>' : '<p class="note">沒有。</p>') + '</div>' +
+    '</div></div>';
+  const cw = commonWrong(list), top = cw.slice(0, anaTop);
+  h += '<div class="pbox"><h3>❌ 全班最常錯的字 <small>' + scope + '・依「還沒答對回來」的人數排序</small></h3>';
+  if (!cw.length) h += '<p class="note">還沒有人答錯過。</p>';
+  else {
+    h += '<div class="bar" style="margin-bottom:8px"><label class="sort">顯示前 <select id="anaTop">' + [10, 20, 30, 50].map(n => '<option' + (n === anaTop ? ' selected' : '') + '>' + n + '</option>').join('') + '</select> 個</label><span class="spacer"></span><button class="btn" id="mkPack">📋 把這些字做成清單代碼</button></div><div id="packOut"></div>' +
+      '<div class="scrollx"><table class="tbl" style="min-width:620px"><tr><th>#</th><th>單字</th><th>中文</th><th class="r">還沒答對</th><th class="r">錯過</th><th class="r">累計答錯</th><th>還沒答對的人</th></tr>' +
+      top.map((o, i) => '<tr><td>' + (i + 1) + '</td><td class="en"><b>' + esc(wd(o.id)[0]) + '</b></td><td>' + esc(wd(o.id)[1]) + '</td><td class="r"><b' + (o.still.length ? ' class="no1"' : '') + '>' + o.still.length + ' 人</b></td><td class="r">' + o.ever + ' 人</td><td class="r">' + o.w + ' 次</td><td><small>' + esc(o.still.join('、')) + '</small></td></tr>').join('') + '</table></div>';
+  }
+  h += '</div>';
+  $('pgAna').innerHTML = h;
+  $('pgAna').querySelectorAll('[data-open]').forEach(td => td.onclick = () => openStudent(td.dataset.open));
+  if ($('anaTop')) $('anaTop').onchange = () => { anaTop = +$('anaTop').value; renderAnalysis(); };
+  if ($('mkPack')) $('mkPack').onclick = () => {
+    const ids = top.map(o => o.id), ok = ids.filter(id => id < NEEG), d = new Date();
+    const name = (view.cls ? view.cls.slice(0, 8) : '全班') + '常錯字' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+    if (!ok.length) { $('packOut').innerHTML = '<p class="no">這些字都不在「EEG 英語單字王」裡，沒辦法做成清單代碼。</p>'; return; }
+    const code = packEncode(ok) + ' ' + name;
+    $('packOut').innerHTML = '<div class="sharebox"><p style="margin:0 0 6px"><b>清單代碼「' + esc(name) + '」（' + ok.length + ' 字）</b>' + (ok.length < ids.length ? '<span class="note">　有 ' + (ids.length - ok.length) + ' 字是會考 1200 補充字，不在單字王裡，沒有放進去。</span>' : '') + '</p>' +
+      '<textarea id="packCodeOut" readonly></textarea><div class="bar" style="margin:8px 0 0"><button class="btn sm" id="packCopy">複製代碼</button><span class="note" id="packCopyMsg"></span></div>' +
+      '<p class="note" style="margin:6px 0 0">學生在遊戲「出發前的準備」→「EEG 英語單字王」→「自選單字」，把代碼貼進「貼上老師給的清單代碼」，按「輸入代碼」。</p></div>';
+    $('packCodeOut').value = code;
+    $('packCopy').onclick = async () => { try { await navigator.clipboard.writeText(code); $('packCopyMsg').textContent = '✔ 已複製，可以貼到 LINE 或 Classroom'; } catch (e) { $('packCodeOut').select(); $('packCopyMsg').textContent = '請按 Ctrl+C 複製'; } };
+  };
+}
+$('ptabs').addEventListener('click', e => { const b = e.target.closest('.ptab'); if (!b) return; stuCode = null; view.page = b.dataset.p; saveView(); render(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && stuCode && $('dlg').classList.contains('hidden')) closeStudent(); });
+
 /* 篩選、排序、更新 */
 $('clsChips').addEventListener('click', e => { const b = e.target.closest('[data-cls]'); if (!b) return; view.cls = b.dataset.cls; saveView(); render(); });
 $('sortSel').onchange = () => { view.sort = $('sortSel').value; saveView(); render(); };
@@ -489,7 +762,7 @@ $('bRefresh').onclick = () => { if (!roster.length) { say('名單是空的。');
 
 render();
 if (roster.length) refresh();
-window.__WQT = { get roster(){ return roster; }, get cache(){ return cache; }, summarize, refresh, render };
+window.__WQT = { get roster(){ return roster; }, get cache(){ return cache; }, summarize, refresh, render, openStudent, advise, packEncode, get stuCode(){ return stuCode; } };
 })();
 </script>
 </body>
