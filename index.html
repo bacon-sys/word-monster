@@ -1792,6 +1792,24 @@ function badgeCheck(bs, ctx, day){
   return nw;
 }
 
+/* ---------- 逐場紀錄（給老師後台看）：每場一筆，最多留最近 30 場；用開始時間 t 當鍵，合併時不重複 ----------
+   { t 開始時間(ms), m 分鐘, q 主線答題數, k 主線答對, bq/bk 秘境答題/答對, s 分數, n 走到第幾關, cl 通關, r 範圍, ty 題型, c 挑戰碼, e 這場答錯的字 id } */
+const LOG_MAX = 30;
+function logClean(e, maxId){
+  if (!e || typeof e !== 'object') return null;
+  const n = v => typeof v === 'number' && isFinite(v) ? v : 0, int = v => Math.max(0, Math.round(n(v))), str = (v, k) => typeof v === 'string' ? v.slice(0, k) : '';
+  const t = n(e.t); if (t < 1.7e12 || t > 4.1e12) return null;
+  const o = { t: Math.round(t), m: Math.min(180, Math.max(0, Math.round(n(e.m) * 10) / 10)), q: Math.min(999, int(e.q)), k: int(e.k), bq: Math.min(999, int(e.bq)), bk: int(e.bk), s: Math.min(1e7, int(e.s)), n: Math.min(99, int(e.n)), cl: e.cl ? 1 : 0, r: str(e.r, 80), ty: str(e.ty, 60), c: str(e.c, 16),
+    e: Array.isArray(e.e) ? e.e.filter(id => Number.isInteger(id) && id >= 0 && (!maxId || id < maxId)).slice(0, 40) : [] };
+  o.k = Math.min(o.k, o.q); o.bk = Math.min(o.bk, o.bq);
+  return o;
+}
+function logMerge(a, b, maxId){
+  const m = new Map();
+  [].concat(Array.isArray(a) ? a : [], Array.isArray(b) ? b : []).forEach(e => { const c = logClean(e, maxId); if (c && !m.has(c.t)) m.set(c.t, c); });
+  return [...m.values()].sort((x, y) => x.t - y.t).slice(-LOG_MAX);
+}
+
 /* ---------- 存檔代碼：合併（收集類取聯集；同一個代碼匯入兩次也不會加倍） ---------- */
 function mergeSave(cur, inc, maxId){
   const st = { dex: 0, learned: 0, medals: 0, wrong: 0, packs: 0 }, okId = id => /^\d+$/.test(id) && +id < maxId;
@@ -1799,6 +1817,7 @@ function mergeSave(cur, inc, maxId){
   const D = cur.d, I = inc.d || {};
   ['seen', 'caught', 'shiny'].forEach(k => { D[k] = D[k] || {}; Object.entries(I[k] || {}).forEach(([m, v]) => { if (typeof m !== 'string' || m.length > 30) return; if (k === 'caught' && !D[k][m]) st.dex++; D[k][m] = Math.max(D[k][m] || 0, num(v)); }); });
   D.runs = Math.max(D.runs || 0, num(I.runs)); D.clears = Math.max(D.clears || 0, num(I.clears));
+  if (Array.isArray(I.log) || Array.isArray(D.log)) { const had = new Set((D.log || []).map(x => x && x.t)); D.log = logMerge(D.log, I.log, maxId); st.log = D.log.filter(x => !had.has(x.t)).length; }
   D.best = D.best || { score: 0, combo: 0, bonus: 0 }; ['score', 'combo', 'bonus'].forEach(k => { D.best[k] = Math.max(D.best[k] || 0, num((I.best || {})[k])); });
   const seenTop = new Set(), top = (D.top || []).concat(Array.isArray(I.top) ? I.top.filter(t => t && typeof t.s === 'number') : []);
   D.top = top.filter(t => { const k = JSON.stringify(t); return !seenTop.has(k) && seenTop.add(k); }).sort((x, y) => y.s - x.s).slice(0, 5);
@@ -2270,7 +2289,7 @@ return { makeRng, seedFromText, prepVocab, primaryPos, zhOverlap, editDistance, 
   firstLetter, normalizeSpell, checkSpell, spellPattern, letterCount, makeDeck, nextWord, WORD_CAP, nextType, scheduleRetry,
   ABIL, MON, ENEMY_KIND, RULES, TYPE_NAME, MC_TYPES, newRun, newBattle, nextQuestion, resolveAnswer, captureRate, tryCapture,
   WEATHER, WEATHER_KEYS, WX_ONLY, pickWeather, wildList, WEEKLY, WEEKLY_RATE, weeklyKey, weekEnd, BADGES, BADGE_CATS, badgeCheck,
-  TIER, TIER_NAME, TIER_ICON, WS_TYPES, dayNum, dayText, wsAnswer, wsBronze, wsMigrate, wsTier, wsDue, wsNext, wsWeight, tierCount, mergeSave, weightedOrder,
+  TIER, TIER_NAME, TIER_ICON, WS_TYPES, dayNum, dayText, wsAnswer, wsBronze, wsMigrate, wsTier, wsDue, wsNext, wsWeight, tierCount, mergeSave, weightedOrder, LOG_MAX, logClean, logMerge,
   addToTeam, BAG, makeEgg, bagAdd, bagMon, bagTick, bagSwap, useHint, gaugeNeed, teamAbil, REGIONS, MAIN, MOON, moonChance, addMoon, GHOST, placeGhost, ghostPurged, NODE, genMap, pickEnemy, monName, resolveFree, CHEST, rollChests, applyChest,
   campRest, canEvolve, evolve, hatchEgg, FREE, SMALL, chestChoices, rollSmall, CAMP, campHealAmount, springOffer, applySpring, EGG,
   CAPTURE, captureBreakdown, releaseFoe, EVENTS, MINI, MINI_KEYS, pickMini, miniTime, miniWords, miniOpts, miniAnswer, miniStars, miniScore, matchSet, fishOpts, soundsSame, scrambleLetters, EVENT_RATE, lostMon, lostReward, treasureReward, trailEnemy, rainOk, syncMaxHp, asList, markGot, PROF, favFan, FAV_OF, LEARN, recordWords, learnedCount, pickEvent, advance, regenTick, RARE_RATE, SHINY_RATE, BONUS, newBonus, bonusMult, bonusQuestion, bonusAnswer, normCode, seedForCode };
@@ -2512,7 +2531,8 @@ set.tpacks = set.tpacks.filter(id => TPACKS.some(p => p.id === id));
 let wrongBook = store.get('wq_wrong', []);
 WQA.config({ sfx: set.sfx, music: set.music });
 /* 圖鑑與個人紀錄：只是收藏，不會讓下一場變強 */
-const dex = Object.assign({ seen: {}, caught: {}, shiny: {}, runs: 0, clears: 0, best: { score: 0, combo: 0, bonus: 0 }, top: [] }, store.get('wq_dex', {}));
+const dex = Object.assign({ seen: {}, caught: {}, shiny: {}, runs: 0, clears: 0, best: { score: 0, combo: 0, bonus: 0 }, top: [], log: [] }, store.get('wq_dex', {}));
+if (!Array.isArray(dex.log)) dex.log = [];
 const saveDex = () => store.set('wq_dex', dex);
 let newDex = [];
 function dexSee(k){ if (!dex.seen[k]) newDex.push(k); dex.seen[k] = (dex.seen[k] || 0) + 1; saveDex(); }
@@ -2823,6 +2843,7 @@ $('goBattle').onclick = () => {
   run = WQ.newRun({ seed, starter, pool: currentPool(), types: activeTypes(), U, S, weight, weekly: WQ.weeklyKey(today) }); run.picked = []; run.code = code; run.ups = [];
   run.moonOK = WQ.moonChance(seed, dex.clears >= 1, code);
   run.ghost = WQ.placeGhost(run, wrongBook);
+  run.t0 = Date.now();
   run.rangeTxt = rangeText();
   run.typesTxt = activeTypes().map(t => WQ.TYPE_NAME[t]).join('、');
   bonus = null; newDex = []; dexCatch(starter); disarm($('quitBtn')); disarm($('miniQuit'));
@@ -4171,7 +4192,7 @@ function renderCloud(msg){
     h = cloud
       ? '<div class="cloudme"><div><div class="note">我的雲端代碼</div><div class="ccode" id="cloudCode">' + esc(cloud.code) + '</div><div class="note">📒 抄在筆記本上。上次同步：' + atStr(cloud.at) + '</div></div><div class="cbtns"><button class="btn" id="cloudSyncBtn">☁️ 立即同步</button><button class="btn sec sm" id="cloudForget">這台不再使用這個代碼</button></div></div>'
       : '<div class="cloudme"><div><p style="margin:0">還沒有雲端代碼。建立之後，每次玩完會<b>自動存到雲端</b>；換平板只要輸入代碼就能接著玩。</p></div><div class="cbtns"><button class="btn" id="cloudNew">建立我的雲端代碼</button></div></div>';
-    h += '<div class="cloudin"><label for="cloudInput"><b>在別台平板建立過代碼？</b>輸入代碼：</label><div class="row"><input id="cloudInput" placeholder="例：BEAR-4827" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12"><button class="btn" id="cloudLoad">讀取進度</button></div></div>';
+    h += '<div class="cloudin"><label for="cloudInput"><b>已經有代碼？</b>（別台平板建立的，或老師發給你的）輸入代碼：</label><div class="row"><input id="cloudInput" placeholder="例：BEAR-4827" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12"><button class="btn" id="cloudLoad">讀取進度</button></div></div>';
   }
   box.innerHTML = h + '<div id="cloudMsg" role="status">' + (msg || '') + '</div>';
   if (!cloudHere()) return;
@@ -4199,7 +4220,7 @@ function renderCloud(msg){
     busy(b, true, '讀取中…');
     try {
       const parts = await cloudSync(c); sfx('catch'); $('saveSum').innerHTML = saveSummary();
-      renderCloud('<p class="ok">✔ 讀取完成！' + (parts.length ? parts.join('、') + '。' : '這台已經有這些進度了。') + (old && old !== c ? '<br>這台原本的代碼 ' + esc(old) + ' 換成 ' + esc(c) + '，兩邊的進度都合併在 ' + esc(c) + '。' : '') + '之後玩完會自動同步。</p>'); renderTitle();
+      renderCloud('<p class="ok">✔ 讀取完成！' + (parts.length ? parts.join('、') + '。' : '雲端沒有比這台多的進度，這台的進度已經存進 ' + esc(c) + '。') + (old && old !== c ? '<br>這台原本的代碼 ' + esc(old) + ' 換成 ' + esc(c) + '，兩邊的進度都合併在 ' + esc(c) + '。' : '') + '之後玩完會自動同步。</p>'); renderTitle();
     } catch (err) { busy(b, false, '讀取進度'); say(cloudErr(err)); }
   };
   $('cloudLoad').onclick = go;
@@ -4302,6 +4323,9 @@ function endRun(cleared, quit){
     if (bc > dex.best.bonus) { run.recs.push('秘境金幣'); dex.best.bonus = bc; }
     const d = new Date(), entry = { s: run.score, b: bc, c: run.code || '', d: (d.getMonth() + 1) + '/' + d.getDate(), a: acc, cl: cleared ? 1 : 0 };
     dex.top.push(entry); dex.top.sort((x, y) => y.s - x.s); dex.top = dex.top.slice(0, 5); run.topIdx = dex.top.indexOf(entry);
+    /* 逐場紀錄（老師後台用）：有答題才記 */
+    if (run.total || (bonus && bonus.total)) dex.log = WQ.logMerge(dex.log, [{ t: run.t0 || Date.now(), m: (Date.now() - (run.t0 || Date.now())) / 60000, q: run.total, k: run.correct, bq: bonus ? bonus.total : 0, bk: bonus ? bonus.correct : 0,
+      s: run.score, n: Math.min(totalN, run.nodesDone + (cleared && !moonStop ? 0 : 1)), cl: cleared ? 1 : 0, r: run.rangeTxt || '', ty: run.typesTxt || '', c: run.code || '', e: [...new Set(run.wrongWords.map(w => w.id))] }], U.length);
     saveDex();
     run.wordRec = WQ.recordWords(words, run); saveWords();
     WQ.wsBronze(wstat, run.wordRec.newly, WQ.dayNum()).forEach(id => run.ups.push([id, 1])); saveWs();
